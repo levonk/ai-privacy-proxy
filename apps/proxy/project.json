@@ -1,0 +1,45 @@
+{
+  "name": "proxy",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/proxy/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cargo build --release"
+      },
+      "outputs": ["{projectRoot}/target/release"]
+    },
+    "test": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cargo test"
+      }
+    },
+    "lint": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cargo clippy -- -D warnings"
+      }
+    },
+    "format": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cargo fmt"
+      }
+    },
+    "format:check": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cargo fmt --check"
+      }
+    },
+    "dev": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cargo run"
+      }
+    }
+  }
+}
