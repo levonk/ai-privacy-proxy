@@ -13,7 +13,7 @@ This index provides a summary of all stories for the Privacy Orchestrator servic
 | 01-003 | Transformation Engine | feature/current/privacy-orchestrator/story-01-003-transformation-engine | 01-002 | Parallel-safe: true | [transformation-engine] | [x] Done |
 | 01-004 | Configuration Management | feature/current/privacy-orchestrator/story-01-004-configuration-management | None | Parallel-safe: true | [config] | [x] Done |
 | 01-005 | HTTP Proxy Interface | feature/current/privacy-orchestrator/story-01-005-http-proxy-interface | 01-003, 01-004 | Parallel-safe: true | [proxy-interface] | [x] Done |
-| 01-006 | CLI Interface | feature/current/privacy-orchestrator/story-01-006-cli-interface | 01-003, 01-004 | Parallel-safe: true | [cli] | [~] In-Progress |
+| 01-006 | CLI Interface | feature/current/privacy-orchestrator/story-01-006-cli-interface | 01-003, 01-004 | Parallel-safe: true | [cli] | [x] Done |
 
 ## Phase 02: Advanced Features
 
