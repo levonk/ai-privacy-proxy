@@ -1,0 +1,58 @@
+# Development configuration with verbose logging and relaxed thresholds
+server:
+  host: "localhost"
+  port: 3000
+  max_body_size: 52428800  # 50MB for testing
+  timeout_secs: 60
+
+logging:
+  level: "debug"
+  console: true
+  file_path: "./dev.log"
+  log_pii_content: true  # OK for development debugging
+
+transformation:
+  pii_configs:
+    Email:
+      mode: "MaskFirstLast"
+      params:
+        first: 2
+        last: 5
+        mask_char: "*"
+    Phone:
+      mode: "MaskFirstLast"
+      params:
+        first: 3
+        last: 4
+        mask_char: "*"
+  default_mode: "MaskFirstLast"
+
+confidence:
+  min_confidence: 0.3  # Lower threshold for testing
+  high_confidence: 0.7
+  pii_type_thresholds:
+    SSN: 0.8
+    CreditCard: 0.75
+
+context:
+  enabled: true
+  context_window: 150
+  sensitive_keywords:
+    - "password"
+    - "secret"
+    - "api_key"
+  safe_keywords:
+    - "example"
+    - "test"
+    - "dummy"
+  pii_context_rules: {}
+
+hot_reload:
+  enabled: true
+  poll_interval_secs: 2  # Faster reload for development
+  debounce_ms: 500
+  watch_paths:
+    - "./config/local.yaml"
+    - "./config/overrides.yaml"
+
+model_config_path: "./config/model-dev.yaml"

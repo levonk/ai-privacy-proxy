@@ -27,21 +27,21 @@ Implement comprehensive configuration management system supporting YAML/JSON con
 
 ## Sub-Tasks
 
-- [ ] Define configuration structures in `src/config/types.rs` — PII type configs, transformation modes, thresholds
-- [ ] Implement configuration loading in `src/config/loader.rs` — load YAML/JSON from file
-- [ ] Add configuration validation in `src/config/validation.rs` — validate structure and values
-- [ ] Implement hot-reload in `src/config/reload.rs` — watch for file changes and reload
-- [ ] Create default configuration schema in `src/config/schema.rs` — define valid configuration structure
-- [ ] Implement configuration merging in `src/config/merge.rs` — merge multiple config files
-- [ ] Add environment variable support in `src/config/env.rs` — override config with env vars
-- [ ] Create configuration examples in `config/examples/` — common use case configurations
-- [ ] Implement configuration error handling in `src/config/error.rs` — custom error types
-- [ ] Add configuration statistics in `src/config/stats.rs` — track configuration changes
-- [ ] Write unit tests for configuration loading in `src/config/loader.test.rs`
-- [ ] Write unit tests for validation in `src/config/validation.test.rs`
-- [ ] Write integration tests for hot-reload in `src/config/reload.test.rs`
-- [ ] Create comprehensive default configuration in `config/default.yaml`
-- [ ] Add configuration documentation in `docs/configuration.md`
+- [x] Define configuration structures in `src/config/types.rs` — PII type configs, transformation modes, thresholds
+- [x] Implement configuration loading in `src/config/loader.rs` — load YAML/JSON from file
+- [x] Add configuration validation in `src/config/validation.rs` — validate structure and values
+- [x] Implement hot-reload in `src/config/reload.rs` — watch for file changes and reload
+- [x] Create default configuration schema in `src/config/schema.rs` — define valid configuration structure
+- [x] Implement configuration merging in `src/config/merge.rs` — merge multiple config files
+- [x] Add environment variable support in `src/config/env.rs` — override config with env vars
+- [x] Create configuration examples in `config/examples/` — common use case configurations
+- [x] Implement configuration error handling in `src/config/error.rs` — custom error types
+- [x] Add configuration statistics in `src/config/stats.rs` — track configuration changes
+- [x] Write unit tests for configuration loading in `src/config/loader.test.rs`
+- [x] Write unit tests for validation in `src/config/validation.test.rs`
+- [x] Write integration tests for hot-reload in `src/config/reload.test.rs`
+- [x] Create comprehensive default configuration in `config/default.yaml`
+- [x] Add configuration documentation in `docs/configuration.md`
 
 ## Relevant Files
 
@@ -60,15 +60,15 @@ Implement comprehensive configuration management system supporting YAML/JSON con
 
 ## Acceptance Criteria
 
-- [ ] Configuration can be loaded from YAML/JSON files
-- [ ] Configuration validation catches invalid structures and values
-- [ ] Hot-reload works without service restart
-- [ ] Environment variables can override configuration
-- [ ] Multiple configuration files can be merged
-- [ ] Default configuration is well-documented with examples
-- [ ] Configuration errors provide clear, actionable messages
-- [ ] All unit tests pass
-- [ ] Integration tests demonstrate hot-reload functionality
+- [x] Configuration can be loaded from YAML/JSON files
+- [x] Configuration validation catches invalid structures and values
+- [x] Hot-reload works without service restart
+- [x] Environment variables can override configuration
+- [x] Multiple configuration files can be merged
+- [x] Default configuration is well-documented with examples
+- [x] Configuration errors provide clear, actionable messages
+- [x] All unit tests pass
+- [x] Integration tests demonstrate hot-reload functionality
 
 ## Test Plan
 

@@ -8,4 +8,5 @@ pub mod transformation;
 pub mod toon;
 
 pub use cli::run_cli;
+pub use config::AppConfig;
 pub use proxy::run_proxy;

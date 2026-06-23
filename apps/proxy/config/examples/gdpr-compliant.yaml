@@ -1,0 +1,89 @@
+# GDPR-compliant configuration with strict PII handling
+server:
+  host: "0.0.0.0"
+  port: 8080
+  max_body_size: 10485760
+  timeout_secs: 30
+
+logging:
+  level: "warn"
+  console: true
+  file_path: "/var/log/privacy-proxy/gdpr.log"
+  log_pii_content: false  # NEVER log PII content for GDPR compliance
+
+transformation:
+  pii_configs:
+    Email:
+      mode: "HashSubstitution"
+      params:
+        algorithm: "sha256"
+        prefix: "EMAIL_"
+    Phone:
+      mode: "MaskFirstLast"
+      params:
+        first: 3
+        last: 4
+        mask_char: "*"
+    SSN:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 11
+    CreditCard:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 16
+    Date:
+      mode: "DatePerturbation"
+      params:
+        preserve_year: true
+        max_days: 30
+    BankAccount:
+      mode: "HashSubstitution"
+      params:
+        algorithm: "sha256"
+        prefix: "BANK_"
+    IP:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+  default_mode: "RedactSameLength"
+
+confidence:
+  min_confidence: 0.7  # Higher threshold for GDPR
+  high_confidence: 0.9
+  pii_type_thresholds:
+    SSN: 0.95
+    CreditCard: 0.9
+    BankAccount: 0.9
+    Email: 0.8
+    Phone: 0.75
+
+context:
+  enabled: true
+  context_window: 200
+  sensitive_keywords:
+    - "gdpr"
+    - "personal data"
+    - "consent"
+    - "privacy"
+    - "sensitive"
+  safe_keywords:
+    - "example"
+    - "test"
+    - "demo"
+  pii_context_rules:
+    Email:
+      required_context: ["@"]
+      forbidden_context: ["example.com", "test.com"]
+      boost_keywords: ["email", "contact", "mail"]
+
+hot_reload:
+  enabled: true
+  poll_interval_secs: 10
+  debounce_ms: 2000
+  watch_paths:
+    - "/etc/privacy-proxy/config.yaml"
+
+model_config_path: "/etc/privacy-proxy/model.yaml"

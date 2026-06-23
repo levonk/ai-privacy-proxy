@@ -1,57 +1,246 @@
-# AI Privacy Proxy Configuration
+# AI Privacy Proxy - Default Configuration
+# This file contains the default configuration for the privacy proxy service.
+# Copy this file and customize it for your specific needs.
 
-model:
-  # Path to the model directory
-  model_path: "./models/privacy-filter"
+server:
+  # Server host address
+  # Use "0.0.0.0" to listen on all interfaces, "127.0.0.1" for localhost only
+  host: "127.0.0.1"
   
-  # Model repository ID on HuggingFace
-  repo_id: "openai/privacy-filter"
-  
-  # Maximum sequence length for the model
-  max_seq_length: 512
-  
-  # Batch size for inference
-  batch_size: 32
-  
-  # Whether to use half precision (FP16)
-  use_half_precision: false
-
-proxy:
-  # HTTP proxy server configuration
-  host: "0.0.0.0"
+  # Server port (1-65535)
   port: 8080
   
-  # CORS settings
-  cors_enabled: true
-  cors_origins: ["*"]
-
-detection:
-  # PII detection configuration
-  enabled: true
-  confidence_threshold: 0.5
+  # Maximum request body size in bytes (default: 10MB)
+  max_body_size: 10485760
   
-  # Types of PII to detect
-  pii_types:
-    - "EMAIL"
-    - "PHONE"
-    - "SSN"
-    - "CREDIT_CARD"
-    - "IP_ADDRESS"
-    - "NAME"
-
-transformation:
-  # PII transformation configuration
-  enabled: true
-  default_method: "redact"
-  
-  # Available transformation methods
-  methods:
-    - "redact"
-    - "mask"
-    - "hash"
-    - "tokenize"
+  # Request timeout in seconds
+  timeout_secs: 30
 
 logging:
-  # Logging configuration
+  # Log level: trace, debug, info, warn, error
   level: "info"
-  format: "json"
+  
+  # Whether to log to stdout
+  console: true
+  
+  # Optional log file path (null for no file logging)
+  file_path: null
+  
+  # WARNING: Setting this to true may expose sensitive PII data in logs
+  # Only enable for debugging in development environments
+  log_pii_content: false
+
+transformation:
+  # Per-PII-type transformation settings
+  pii_configs:
+    Email:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    Phone:
+      mode: "MaskFirstLast"
+      params:
+        first: 3
+        last: 4
+        mask_char: "*"
+    SSN:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 11
+    CreditCard:
+      mode: "MaskFirstLast"
+      params:
+        first: 4
+        last: 4
+        mask_char: "*"
+    Date:
+      mode: "DatePerturbation"
+      params:
+        preserve_year: true
+        max_days: 30
+    BankAccount:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    IP:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    URL:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    License:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    Passport:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 9
+    Address:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    Name:
+      mode: "MaskFirstLast"
+      params:
+        first: 1
+        last: 1
+        mask_char: "*"
+    Username:
+      mode: "MaskFirstLast"
+      params:
+        first: 2
+        last: 2
+        mask_char: "*"
+    Password:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 8
+    APIKey:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 16
+    Token:
+      mode: "RedactFixedLength"
+      params:
+        char: "*"
+        length: 32
+    ID:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    Medical:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    Financial:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+    Other:
+      mode: "RedactSameLength"
+      params:
+        char: "*"
+  
+  # Default transformation mode for PII types not explicitly configured
+  default_mode: "RedactSameLength"
+
+confidence:
+  # Minimum confidence score to consider a detection valid (0.0 to 1.0)
+  min_confidence: 0.5
+  
+  # High confidence threshold for special handling (0.0 to 1.0)
+  high_confidence: 0.8
+  
+  # Per-PII-type confidence thresholds
+  pii_type_thresholds:
+    SSN: 0.9
+    CreditCard: 0.85
+    BankAccount: 0.85
+    Email: 0.7
+    Phone: 0.7
+    Date: 0.65
+    IP: 0.75
+    URL: 0.7
+    License: 0.8
+    Passport: 0.9
+    Address: 0.65
+    Name: 0.7
+    Username: 0.75
+    Password: 0.85
+    APIKey: 0.85
+    Token: 0.8
+    ID: 0.75
+    Medical: 0.85
+    Financial: 0.85
+
+context:
+  # Whether to enable context-aware detection
+  enabled: true
+  
+  # Context window size in characters
+  context_window: 100
+  
+  # Keywords that indicate higher sensitivity
+  sensitive_keywords:
+    - "password"
+    - "secret"
+    - "confidential"
+    - "private"
+    - "sensitive"
+    - "api_key"
+    - "token"
+    - "credential"
+  
+  # Keywords that indicate lower sensitivity (false positives)
+  safe_keywords:
+    - "example"
+    - "test"
+    - "demo"
+    - "sample"
+    - "placeholder"
+    - "dummy"
+    - "fake"
+  
+  # Per-PII-type context rules
+  pii_context_rules:
+    Email:
+      required_context:
+        - "@"
+      forbidden_context:
+        - "example.com"
+        - "test.com"
+        - "demo.com"
+      boost_keywords:
+        - "email"
+        - "contact"
+        - "mail"
+    Phone:
+      required_context: []
+      forbidden_context:
+        - "555-"
+        - "123-456"
+      boost_keywords:
+        - "phone"
+        - "mobile"
+        - "tel"
+    SSN:
+      required_context: []
+      forbidden_context:
+        - "000-00-0000"
+        - "123-45-6789"
+      boost_keywords:
+        - "ssn"
+        - "social security"
+    CreditCard:
+      required_context: []
+      forbidden_context:
+        - "0000-0000-0000-0000"
+        - "4111-1111-1111-1111"
+      boost_keywords:
+        - "card"
+        - "credit"
+        - "visa"
+        - "mastercard"
+
+hot_reload:
+  # Whether hot-reload is enabled
+  enabled: false
+  
+  # Polling interval in seconds
+  poll_interval_secs: 5
+  
+  # Debounce delay in milliseconds to avoid rapid reloads
+  debounce_ms: 1000
+  
+  # Configuration file paths to watch
+  watch_paths: []
+
+# Path to model configuration file
+model_config_path: "config/model.yaml"

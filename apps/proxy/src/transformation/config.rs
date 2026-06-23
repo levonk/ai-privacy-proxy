@@ -266,7 +266,7 @@ mod tests {
 
     #[test]
     fn test_transformation_params_defaults() {
-        let params = TransformationParams::HashSubstitution {
+        let _params = TransformationParams::HashSubstitution {
             algorithm: String::new(),
             prefix: String::new(),
         };

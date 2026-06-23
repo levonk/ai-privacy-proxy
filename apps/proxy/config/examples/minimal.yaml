@@ -1,0 +1,36 @@
+# Minimal configuration for basic PII detection and redaction
+server:
+  host: "127.0.0.1"
+  port: 8080
+  max_body_size: 10485760
+  timeout_secs: 30
+
+logging:
+  level: "info"
+  console: true
+  file_path: null
+  log_pii_content: false
+
+transformation:
+  pii_configs: {}
+  default_mode: "RedactSameLength"
+
+confidence:
+  min_confidence: 0.5
+  high_confidence: 0.8
+  pii_type_thresholds: {}
+
+context:
+  enabled: false
+  context_window: 100
+  sensitive_keywords: []
+  safe_keywords: []
+  pii_context_rules: {}
+
+hot_reload:
+  enabled: false
+  poll_interval_secs: 5
+  debounce_ms: 1000
+  watch_paths: []
+
+model_config_path: "config/model.yaml"
