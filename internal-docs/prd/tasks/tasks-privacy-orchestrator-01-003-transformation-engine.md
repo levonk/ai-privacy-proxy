@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 1
 parallel_id: 3
 branch: "feature/current/privacy-orchestrator/story-01-003-transformation-engine"
-status: "todo"
+status: "in-progress"
 assignee: ""
 reviewer: ""
 dependencies: ["01-002"]
@@ -27,21 +27,21 @@ Implement the transformation engine that applies configurable PII transformation
 
 ## Sub-Tasks
 
-- [ ] Define transformation mode enum in `src/transformation/modes.rs` — LeaveAlone, HashSubstitution, RedactSameLength, RedactFixedLength, MaskFirstLast, DatePerturbation, CustomPattern
-- [ ] Create transformation configuration in `src/transformation/config.rs` — per-PII-type mode settings, parameters
-- [ ] Implement hash substitution in `src/transformation/hash.rs` — generate hash-based placeholders
-- [ ] Implement redaction (same length) in `src/transformation/redact_same.rs` — asterisk replacement preserving length
-- [ ] Implement redaction (fixed length) in `src/transformation/redact_fixed.rs` — fixed-length asterisk replacement
-- [ ] Implement masking (first/last) in `src/transformation/mask.rs` — show first and last characters
-- [ ] Implement date perturbation in `src/transformation/date_perturb.rs` — preserve year, randomize month/day
-- [ ] Implement custom pattern replacement in `src/transformation/custom.rs` — regex-based transformations
-- [ ] Build transformation engine in `src/transformation/engine.rs` — coordinate transformations based on configuration
-- [ ] Implement text manipulation in `src/transformation/text_manip.rs` — apply transformations using byte offsets
-- [ ] Add transformation validation in `src/transformation/validation.rs` — ensure transformations are safe and reversible
-- [ ] Create transformation statistics in `src/transformation/stats.rs` — track transformation metrics
-- [ ] Write unit tests for each transformation mode in `src/transformation/*.test.rs`
-- [ ] Write integration tests for transformation engine in `src/transformation/engine.test.rs`
-- [ ] Create test fixtures for transformation scenarios in `tests/fixtures/transformation_samples.json`
+- [x] Define transformation mode enum in `src/transformation/modes.rs` — LeaveAlone, HashSubstitution, RedactSameLength, RedactFixedLength, MaskFirstLast, DatePerturbation, CustomPattern
+- [x] Create transformation configuration in `src/transformation/config.rs` — per-PII-type mode settings, parameters
+- [x] Implement hash substitution in `src/transformation/hash.rs` — generate hash-based placeholders
+- [x] Implement redaction (same length) in `src/transformation/redact_same.rs` — asterisk replacement preserving length
+- [x] Implement redaction (fixed length) in `src/transformation/redact_fixed.rs` — fixed-length asterisk replacement
+- [x] Implement masking (first/last) in `src/transformation/mask.rs` — show first and last characters
+- [x] Implement date perturbation in `src/transformation/date_perturb.rs` — preserve year, randomize month/day
+- [x] Implement custom pattern replacement in `src/transformation/custom.rs` — regex-based transformations
+- [x] Build transformation engine in `src/transformation/engine.rs` — coordinate transformations based on configuration
+- [x] Implement text manipulation in `src/transformation/text_manip.rs` — apply transformations using byte offsets
+- [x] Add transformation validation in `src/transformation/validation.rs` — ensure transformations are safe and reversible
+- [x] Create transformation statistics in `src/transformation/stats.rs` — track transformation metrics
+- [x] Write unit tests for each transformation mode in `src/transformation/*.test.rs`
+- [x] Write integration tests for transformation engine in `src/transformation/engine.test.rs`
+- [x] Create test fixtures for transformation scenarios in `tests/fixtures/transformation_samples.json`
 
 ## Relevant Files
 
@@ -61,16 +61,16 @@ Implement the transformation engine that applies configurable PII transformation
 
 ## Acceptance Criteria
 
-- [ ] All 7 transformation modes work correctly
-- [ ] Transformations preserve text structure and formatting
-- [ ] Hash substitutions are deterministic and reversible
-- [ ] Date perturbation preserves year accuracy
-- [ ] Redaction and masking produce expected output formats
-- [ ] Custom patterns support regex replacement
-- [ ] Transformations handle overlapping PII entities correctly
-- [ ] Transformation engine respects per-PII-type configuration
-- [ ] All unit tests pass
-- [ ] Integration tests demonstrate end-to-end transformation
+- [x] All 7 transformation modes work correctly
+- [x] Transformations preserve text structure and formatting
+- [x] Hash substitutions are deterministic and reversible
+- [x] Date perturbation preserves year accuracy
+- [x] Redaction and masking produce expected output formats
+- [x] Custom patterns support regex replacement
+- [x] Transformations handle overlapping PII entities correctly
+- [x] Transformation engine respects per-PII-type configuration
+- [x] All unit tests pass
+- [x] Integration tests demonstrate end-to-end transformation
 
 ## Test Plan
 
