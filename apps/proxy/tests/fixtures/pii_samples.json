@@ -1,0 +1,137 @@
+{
+  "email_samples": [
+    {
+      "text": "Contact me at john.doe@example.com for more information",
+      "expected_entities": [
+        {
+          "type": "EMAIL",
+          "text": "john.doe@example.com",
+          "start": 15,
+          "end": 35
+        }
+      ]
+    },
+    {
+      "text": "My email is jane.smith@company.co.uk",
+      "expected_entities": [
+        {
+          "type": "EMAIL",
+          "text": "jane.smith@company.co.uk",
+          "start": 12,
+          "end": 35
+        }
+      ]
+    }
+  ],
+  "phone_samples": [
+    {
+      "text": "Call me at 555-123-4567 tomorrow",
+      "expected_entities": [
+        {
+          "type": "PHONE",
+          "text": "555-123-4567",
+          "start": 11,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "text": "Phone: +1 (555) 987-6543",
+      "expected_entities": [
+        {
+          "type": "PHONE",
+          "text": "+1 (555) 987-6543",
+          "start": 7,
+          "end": 22
+        }
+      ]
+    }
+  ],
+  "ssn_samples": [
+    {
+      "text": "My SSN is 123-45-6789",
+      "expected_entities": [
+        {
+          "type": "SSN",
+          "text": "123-45-6789",
+          "start": 8,
+          "end": 19
+        }
+      ]
+    }
+  ],
+  "credit_card_samples": [
+    {
+      "text": "Card number: 4532-1234-5678-9010",
+      "expected_entities": [
+        {
+          "type": "CREDIT_CARD",
+          "text": "4532-1234-5678-9010",
+          "start": 13,
+          "end": 31
+        }
+      ]
+    }
+  ],
+  "address_samples": [
+    {
+      "text": "I live at 123 Main Street, Springfield, IL 62701",
+      "expected_entities": [
+        {
+          "type": "ADDRESS",
+          "text": "123 Main Street, Springfield, IL 62701",
+          "start": 9,
+          "end": 47
+        }
+      ]
+    }
+  ],
+  "name_samples": [
+    {
+      "text": "My name is John Smith",
+      "expected_entities": [
+        {
+          "type": "PERSON_NAME",
+          "text": "John Smith",
+          "start": 11,
+          "end": 21
+        }
+      ]
+    }
+  ],
+  "mixed_pii_samples": [
+    {
+      "text": "Contact John Smith at john.smith@example.com or call 555-123-4567",
+      "expected_entities": [
+        {
+          "type": "PERSON_NAME",
+          "text": "John Smith",
+          "start": 8,
+          "end": 18
+        },
+        {
+          "type": "EMAIL",
+          "text": "john.smith@example.com",
+          "start": 22,
+          "end": 44
+        },
+        {
+          "type": "PHONE",
+          "text": "555-123-4567",
+          "start": 52,
+          "end": 64
+        }
+      ]
+    }
+  ],
+  "no_pii_samples": [
+    {
+      "text": "This is a simple sentence with no personal information",
+      "expected_entities": []
+    },
+    {
+      "text": "The quick brown fox jumps over the lazy dog",
+      "expected_entities": []
+    }
+  ]
+}

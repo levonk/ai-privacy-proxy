@@ -4,6 +4,7 @@ use tracing::{debug, info};
 /// Model inference interface
 pub struct ModelInference {
     _max_seq_length: usize,
+    model_version: String,
 }
 
 impl ModelInference {
@@ -11,10 +12,32 @@ impl ModelInference {
     pub fn new(max_seq_length: usize) -> Self {
         Self {
             _max_seq_length: max_seq_length,
+            model_version: "1.0.0".to_string(),
         }
     }
 
-    /// Run PII detection on text input
+    /// Get the model version
+    pub fn version(&self) -> String {
+        self.model_version.clone()
+    }
+
+    /// Run PII detection on text input (async)
+    /// Note: This is a stub implementation - actual inference will be implemented
+    /// when the specific model architecture is determined
+    pub async fn infer(&self, text: &str) -> Result<Vec<RawEntity>> {
+        info!("Running PII detection on text of length: {}", text.len());
+        
+        debug!("Input text length: {}", text.len());
+
+        // Note: Actual inference will be implemented in a future story
+        // when the specific model architecture is determined
+        debug!("PII detection stub - actual implementation pending model architecture decision");
+
+        info!("PII detection stub completed");
+        Ok(vec![])
+    }
+
+    /// Run PII detection on text input (sync)
     /// Note: This is a stub implementation - actual inference will be implemented
     /// when the specific model architecture is determined
     pub fn detect_pii(&self, text: &str) -> Result<Vec<PIIDetection>> {
@@ -38,6 +61,39 @@ impl ModelInference {
             .iter()
             .map(|text| self.detect_pii(text))
             .collect()
+    }
+}
+
+/// Raw entity output from the model (used by detection engine)
+#[derive(Debug, Clone)]
+pub struct RawEntity {
+    pub label: String,
+    pub start: usize,
+    pub end: usize,
+    pub confidence: f64,
+}
+
+/// Mock model inference for testing
+#[cfg(test)]
+pub struct MockModelInference {
+    version: String,
+}
+
+#[cfg(test)]
+impl MockModelInference {
+    pub fn new() -> Self {
+        Self {
+            version: "mock-1.0.0".to_string(),
+        }
+    }
+
+    pub fn version(&self) -> String {
+        self.version.clone()
+    }
+
+    pub async fn infer(&self, _text: &str) -> Result<Vec<RawEntity>> {
+        // Return empty results for mock
+        Ok(vec![])
     }
 }
 

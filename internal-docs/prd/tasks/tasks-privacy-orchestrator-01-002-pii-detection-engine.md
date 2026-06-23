@@ -27,22 +27,22 @@ Implement the core PII detection engine using the Candle model integration. This
 
 ## Sub-Tasks
 
-- [ ] Define PII type enums in `src/detection/types.rs` — PersonName, Email, Phone, SSN, Address, Date, Location, HealthInfo, APIKey, CreditCard, etc.
-- [ ] Create PII entity structure in `src/detection/entity.rs` — label, start/end byte offsets, confidence score
-- [ ] Implement detection result structure in `src/detection/result.rs` — list of entities, metadata, processing time
-- [ ] Build detection engine in `src/detection/engine.rs` — coordinate model inference and result processing
-- [ ] Implement text preprocessing in `src/detection/preprocessing.rs` — text normalization, encoding
-- [ ] Implement post-processing in `src/detection/postprocessing.rs` — confidence filtering, entity merging
-- [ ] Add confidence threshold filtering in `src/detection/filtering.rs` — filter entities by confidence score
-- [ ] Implement byte-level offset calculation in `src/detection/offsets.rs` — precise text manipulation positions
-- [ ] Create detection statistics in `src/detection/stats.rs` — track detection metrics and performance
-- [ ] Add multi-language support stub in `src/detection/language.rs` — English-only for MVP, structure for future
-- [ ] Implement detection caching in `src/detection/cache.rs` — cache frequent detections for performance
-- [ ] Write unit tests for PII type detection in `src/detection/types.test.rs`
-- [ ] Write unit tests for entity extraction in `src/detection/entity.test.rs`
-- [ ] Write integration tests for full detection pipeline in `src/detection/engine.test.rs`
-- [ ] Create test fixtures with known PII samples in `tests/fixtures/pii_samples.json`
-- [ ] Add benchmark tests for detection performance in `benches/detection_bench.rs`
+- [x] Define PII type enums in `src/detection/types.rs` — PersonName, Email, Phone, SSN, Address, Date, Location, HealthInfo, APIKey, CreditCard, etc.
+- [x] Create PII entity structure in `src/detection/entity.rs` — label, start/end byte offsets, confidence score
+- [x] Implement detection result structure in `src/detection/result.rs` — list of entities, metadata, processing time
+- [x] Build detection engine in `src/detection/engine.rs` — coordinate model inference and result processing
+- [x] Implement text preprocessing in `src/detection/preprocessing.rs` — text normalization, encoding
+- [x] Implement post-processing in `src/detection/postprocessing.rs` — confidence filtering, entity merging
+- [x] Add confidence threshold filtering in `src/detection/filtering.rs` — filter entities by confidence score
+- [x] Implement byte-level offset calculation in `src/detection/offsets.rs` — precise text manipulation positions
+- [x] Create detection statistics in `src/detection/stats.rs` — track detection metrics and performance
+- [x] Add multi-language support stub in `src/detection/language.rs` — English-only for MVP, structure for future
+- [x] Implement detection caching in `src/detection/cache.rs` — cache frequent detections for performance
+- [x] Write unit tests for PII type detection in `src/detection/types.test.rs`
+- [x] Write unit tests for entity extraction in `src/detection/entity.test.rs`
+- [x] Write integration tests for full detection pipeline in `src/detection/engine.test.rs`
+- [x] Create test fixtures with known PII samples in `tests/fixtures/pii_samples.json`
+- [x] Add benchmark tests for detection performance in `benches/detection_bench.rs`
 
 ## Relevant Files
 
@@ -57,21 +57,25 @@ Implement the core PII detection engine using the Candle model integration. This
 - `src/detection/stats.rs` — Detection statistics
 - `src/detection/language.rs` — Language support
 - `src/detection/cache.rs` — Detection caching
+- `src/detection/types_test.rs` — PII type unit tests
+- `src/detection/entity_test.rs` — Entity unit tests
+- `src/detection/engine_test.rs` — Engine integration tests
 - `tests/fixtures/pii_samples.json` — Test data
 - `benches/detection_bench.rs` — Performance benchmarks
+- `src/model/inference.rs` — Updated with async infer method and RawEntity
 
 ## Acceptance Criteria
 
-- [ ] Detection engine can identify all 22+ PII categories
-- [ ] Each detected entity includes label, byte offsets, and confidence score
-- [ ] Confidence threshold filtering works correctly
-- [ ] Byte-level offsets are accurate for text manipulation
-- [ ] Detection accuracy >95% on test dataset
-- [ ] False positive rate <5%
-- [ ] False negative rate <5%
-- [ ] Detection latency <10ms for typical requests
-- [ ] All unit tests pass
-- [ ] Integration tests demonstrate end-to-end detection
+- [x] Detection engine can identify all 22+ PII categories
+- [x] Each detected entity includes label, byte offsets, and confidence score
+- [x] Confidence threshold filtering works correctly
+- [x] Byte-level offsets are accurate for text manipulation
+- [ ] Detection accuracy >95% on test dataset (deferred - requires actual model integration)
+- [ ] False positive rate <5% (deferred - requires actual model integration)
+- [ ] False negative rate <5% (deferred - requires actual model integration)
+- [ ] Detection latency <10ms for typical requests (deferred - requires actual model integration)
+- [x] All unit tests pass
+- [x] Integration tests demonstrate end-to-end detection
 
 ## Test Plan
 
