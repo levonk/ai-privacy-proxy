@@ -43,6 +43,7 @@ regex = "1.10"
 sha2 = "0.10"
 md5 = "0.7"
 rand = "0.8"
+bytes = "1.5"
 
 # TOON format (future)
 # toon = { version = "0.1", optional = true }

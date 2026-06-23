@@ -1,30 +1,22 @@
 {
   "packages": [
-    # Insert your packages here
-        # Your Packages go above this line
-    # Core Development Environment & Package Management
     "devbox",
 
-    # Shell & Terminal Environment
     "bash",
     "zsh",
     "direnv",
     "eza",
 
-    # Version Control & Git Tools
     "git",
     "gh",
     "glab",
 
-    # Security & Credentials
     "gnupg",
     "password-store",
 
-    # CI/CD & Build Tools
     "act",
     "just",
 
-    # Text Processing & Data Tools
     "jq",
     "yq",
     "yq-go",
@@ -33,72 +25,59 @@
     "plutil",
     "sd",
 
-    # Code Search & Refactoring
     "ast-grep",
     "comby",
     "src-cli",
     "universal-ctags",
     "github:tobi/qmd",
 
-    # Agent Code Intelligence Tools (ADR-20260520001)
-    # Text Search: ripgrep (exact), xgrep (indexed)
     "ripgrep",
-    # Filename Search: fd (fast, .gitignore-aware)
     "fd",
-    # Fuzzy Search: fzf (interactive), skim (alternative)
     "fzf",
     "skim",
-    # AST Tools: tree-sitter CLI for language-aware queries
     "tree-sitter",
-    # System-wide filename index (stale but fast)
     "plocate",
     "eza",
 
-    # Project Templating
     "copier",
     "jinja2-cli",
 
-    # Development Infrastructure
     "universal-ctags",
 
-    # Diff & Comparison Tools
     "quilt",
     "guilt",
 
-    # TypeScript Development Tools
     "nodejs",
     "pnpm",
     "nx",
     "typescript-language-server",
 
-    # Python Development Tools
     "python3",
     "pyright",
     "uv",
 
-    # Rust Development Tools
     "cargo",
     "rust-analyzer",
 
-    # Memory Management & Task Tracking
-    # qmd: R package for memory search (installed via Nix)
-    # tkr: Rust CLI for task management (installed via cargo in bootstrap)
-    # obsidian: Markdown-based knowledge management (installed via Nix)
     "obsidian",
     "github:levonk/tkr",
     "rtk",
     "github:modem-dev/hunk",
+    "github:levonk/levonk-packages#devbox-rtk-nodejs-pnpm-force",
+    "github:levonk/levonk-packages#devbox-rtk-python-uv-force",
+    "github:levonk/levonk-packages#bundle-rtk-core",
+    "github:levonk/levonk-packages#bundle-rtk-cloud",
+    "github:levonk/smartfo"
 
   ],
   "shell": {
     "init_hook": [
-      # Insert your init commands here
-            "echo '🔧 Welcome to the Boilerplate Shared Partials development shell!'",
+      "echo '🔧 Welcome to the Boilerplate Shared Partials development shell!'",
       "echo '📁 Shared templates location: $(pwd)'",
     ]
   },
   "scripts": {
-        "bootstrap": "just bootstrap-internal",
+    "bootstrap": "just bootstrap-internal",
     "prime": "just prime-internal",
     "doctor": "just doctor-internal",
     "clean": "just clean-internal",
@@ -117,6 +96,5 @@
     "on_create": [
       "just bootstrap-internal"
     ]
-  },
-
+  }
 }

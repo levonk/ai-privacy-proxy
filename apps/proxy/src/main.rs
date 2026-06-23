@@ -11,8 +11,8 @@ async fn main() -> anyhow::Result<()> {
             // Run as HTTP proxy
             run_proxy().await
         }
-        Some("cli") | Some("detect") | Some("transform") => {
-            // Run as CLI tool
+        Some("cli") => {
+            // Run as CLI tool with clap
             run_cli()
         }
         Some("version") | Some("--version") | Some("-v") => {
@@ -25,14 +25,20 @@ async fn main() -> anyhow::Result<()> {
             println!("Usage:");
             println!("  ai-privacy-proxy proxy       Run as HTTP proxy server");
             println!("  ai-privacy-proxy cli         Run as CLI tool");
-            println!("  ai-privacy-proxy detect      Detect PII in text");
-            println!("  ai-privacy-proxy transform   Transform PII in text");
             println!("  ai-privacy-proxy version     Show version");
             println!("  ai-privacy-proxy help        Show this help");
+            println!();
+            println!("CLI Commands (use 'ai-privacy-proxy cli <command> --help' for details):");
+            println!("  detect      Detect PII in text");
+            println!("  transform   Transform PII in text");
+            println!("  analyze     Analyze PII statistics");
+            println!("  config      Manage configuration");
+            println!("  interactive Interactive REPL for testing");
             Ok(())
         }
-        Some(cmd) => {
-            anyhow::bail!("Unknown command: {}", cmd);
+        Some(_cmd) => {
+            // Try to run as CLI command directly
+            run_cli()
         }
     }
 }

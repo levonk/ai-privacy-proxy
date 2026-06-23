@@ -27,22 +27,22 @@ Implement command-line interface for interactive PII detection and transformatio
 
 ## Sub-Tasks
 
-- [ ] Add CLI dependency to `Cargo.toml` — clap for argument parsing
-- [ ] Define CLI command structure in `src/cli/commands.rs` — detect, transform, analyze, config commands
-- [ ] Implement CLI argument parsing in `src/cli/args.rs` — parse command-line arguments
-- [ ] Create detect command in `src/cli/detect.rs` — detect PII in input text
-- [ ] Create transform command in `src/cli/transform.rs` — transform PII in input text
-- [ ] Create analyze command in `src/cli/analyze.rs` — analyze PII statistics
-- [ ] Create config command in `src/cli/config.rs` — manage configuration
-- [ ] Implement interactive mode in `src/cli/interactive.rs` — interactive REPL for testing
-- [ ] Add TOON format output in `src/cli/toon.rs` — output results in TOON format for AI
-- [ ] Implement JSON output in `src/cli/json.rs` — output results in JSON format
-- [ ] Add pretty-print output in `src/cli/pretty.rs` — human-readable output
-- [ ] Implement file input/output in `src/cli/files.rs` — read from/write to files
-- [ ] Add CLI error handling in `src/cli/error.rs` — CLI-specific error messages
-- [ ] Write unit tests for CLI commands in `src/cli/*.test.rs`
-- [ ] Create CLI usage documentation in `docs/cli.md`
-- [ ] Add CLI examples in `examples/cli/`
+- [x] Add CLI dependency to `Cargo.toml` — clap for argument parsing
+- [x] Define CLI command structure in `src/cli/commands.rs` — detect, transform, analyze, config commands
+- [x] Implement CLI argument parsing in `src/cli/args.rs` — parse command-line arguments
+- [x] Create detect command in `src/cli/detect.rs` — detect PII in input text
+- [x] Create transform command in `src/cli/transform.rs` — transform PII in input text
+- [x] Create analyze command in `src/cli/analyze.rs` — analyze PII statistics
+- [x] Create config command in `src/cli/config.rs` — manage configuration
+- [x] Implement interactive mode in `src/cli/interactive.rs` — interactive REPL for testing
+- [x] Add TOON format output in `src/cli/toon.rs` — output results in TOON format for AI
+- [x] Implement JSON output in `src/cli/json.rs` — output results in JSON format
+- [x] Add pretty-print output in `src/cli/pretty.rs` — human-readable output
+- [x] Implement file input/output in `src/cli/files.rs` — read from/write to files
+- [x] Add CLI error handling in `src/cli/error.rs` — CLI-specific error messages
+- [x] Write unit tests for CLI commands in `src/cli/*.test.rs`
+- [x] Create CLI usage documentation in `docs/cli.md`
+- [x] Add CLI examples in `examples/cli/`
 
 ## Relevant Files
 
@@ -63,18 +63,18 @@ Implement command-line interface for interactive PII detection and transformatio
 
 ## Acceptance Criteria
 
-- [ ] CLI can detect PII from command-line input
-- [ ] CLI can transform PII from command-line input
-- [ ] CLI can analyze PII statistics
-- [ ] CLI can manage configuration
-- [ ] Interactive mode provides REPL for testing
-- [ ] TOON format output works for AI consumption
-- [ ] JSON format output works for programmatic use
-- [ ] Pretty-print output is human-readable
-- [ ] File input/output works correctly
-- [ ] CLI provides helpful error messages
-- [ ] All unit tests pass
-- [ ] CLI documentation is comprehensive
+- [x] CLI can detect PII from command-line input
+- [x] CLI can transform PII from command-line input
+- [x] CLI can analyze PII statistics
+- [x] CLI can manage configuration
+- [x] Interactive mode provides REPL for testing
+- [x] TOON format output works for AI consumption
+- [x] JSON format output works for programmatic use
+- [x] Pretty-print output is human-readable
+- [x] File input/output works correctly
+- [x] CLI provides helpful error messages
+- [x] All unit tests pass
+- [x] CLI documentation is comprehensive
 
 ## Test Plan
 

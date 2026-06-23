@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 1
 parallel_id: 4
 branch: "feature/current/privacy-orchestrator/story-01-004-configuration-management"
-status: "todo"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: []
