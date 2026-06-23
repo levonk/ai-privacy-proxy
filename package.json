@@ -1,0 +1,27 @@
+{
+  "name": "ai-privacy-proxy",
+  "version": "0.1.0",
+  "description": "Privacy Orchestrator - Multi-stage PII detection and transformation service with Rust proxy and Next.js management UI",
+  "private": true,
+  "scripts": {
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test",
+    "lint": "nx run-many -t lint",
+    "dev": "nx run-many -t dev",
+    "format": "nx run-many -t format",
+    "format:check": "nx run-many -t format:check"
+  },
+  "devDependencies": {
+    "@nx/js": "^19.0.0",
+    "@nx/workspace": "^19.0.0",
+    "nx": "^19.0.0",
+    "typescript": "^5.5.0",
+    "prettier": "^3.2.0",
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0"
+}
