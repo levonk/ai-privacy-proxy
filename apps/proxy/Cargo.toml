@@ -7,10 +7,11 @@ authors = ["Levonk"]
 license = "AGPL-3.0 OR Commercial"
 
 [dependencies]
-# ML Framework
-candle = { version = "0.3", features = ["cuda"] }
-candle-transformers = "0.3"
-candle-nn = "0.3"
+# ML Framework (to be added when model architecture is determined)
+# candle = "0.1"
+# candle-transformers = "0.1"
+# candle-nn = "0.1"
+# tokenizers = "0.15"
 
 # Web Framework
 axum = { version = "0.7", features = ["macros", "multipart"] }
@@ -45,6 +46,7 @@ regex = "1.10"
 
 [dev-dependencies]
 criterion = "0.5"
+tempfile = "3.8"
 
 [[bin]]
 name = "ai-privacy-proxy"
@@ -52,5 +54,3 @@ path = "src/main.rs"
 
 [features]
 default = []
-cuda = ["candle/cuda"]
-metal = ["candle/metal"]

@@ -78,6 +78,28 @@ cargo clippy -- -D warnings
 cargo fmt
 ```
 
+### ML Model Setup
+
+The project uses Candle (HuggingFace's Rust library) for ML model integration. Currently, the model integration is implemented as stubs pending model architecture decisions.
+
+**Current Status:**
+- Project structure with model loading, configuration, and inference interfaces
+- Core error handling, logging, and health check infrastructure
+- Unit tests for model components
+- Configuration management with YAML support
+
+**Future Implementation:**
+- Actual Candle model loading and inference when model architecture is finalized
+- HuggingFace model download integration
+- GPU/CUDA support when hardware requirements are determined
+
+**Model Configuration:**
+Edit `apps/proxy/config/default.yaml` to configure model settings:
+- `model_path`: Path to the model directory
+- `repo_id`: HuggingFace repository ID
+- `max_seq_length`: Maximum sequence length for the model
+- `batch_size`: Batch size for inference
+
 ### Next.js Web Development
 
 ```bash

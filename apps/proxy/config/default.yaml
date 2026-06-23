@@ -1,0 +1,57 @@
+# AI Privacy Proxy Configuration
+
+model:
+  # Path to the model directory
+  model_path: "./models/privacy-filter"
+  
+  # Model repository ID on HuggingFace
+  repo_id: "openai/privacy-filter"
+  
+  # Maximum sequence length for the model
+  max_seq_length: 512
+  
+  # Batch size for inference
+  batch_size: 32
+  
+  # Whether to use half precision (FP16)
+  use_half_precision: false
+
+proxy:
+  # HTTP proxy server configuration
+  host: "0.0.0.0"
+  port: 8080
+  
+  # CORS settings
+  cors_enabled: true
+  cors_origins: ["*"]
+
+detection:
+  # PII detection configuration
+  enabled: true
+  confidence_threshold: 0.5
+  
+  # Types of PII to detect
+  pii_types:
+    - "EMAIL"
+    - "PHONE"
+    - "SSN"
+    - "CREDIT_CARD"
+    - "IP_ADDRESS"
+    - "NAME"
+
+transformation:
+  # PII transformation configuration
+  enabled: true
+  default_method: "redact"
+  
+  # Available transformation methods
+  methods:
+    - "redact"
+    - "mask"
+    - "hash"
+    - "tokenize"
+
+logging:
+  # Logging configuration
+  level: "info"
+  format: "json"

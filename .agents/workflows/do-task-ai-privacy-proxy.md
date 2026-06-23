@@ -1,0 +1,3 @@
+- Read ~/p/gh/levonk/ai-privacy-proxy/AGENTS.md
+- RUN, DONT JUST READ ~/p/gh/levonk/dotfiles/home/current/.chezmoitemplates/config/ai/workflows/software-dev/tasks/tasks-processor.md on
+- ~/p/gh/levonk/ai-privacy-proxy/internal-docs/prd/tasks/index-privacy-orchestrator.md

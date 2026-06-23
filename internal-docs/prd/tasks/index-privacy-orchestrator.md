@@ -6,51 +6,51 @@ This index provides a summary of all stories for the Privacy Orchestrator servic
 
 ## Phase 01: Foundation (MVP)
 
-| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules |
-| -------- | ----------- | ------ | ------------ | ------------- | ------- |
-| 01-001 | Project Setup & Candle Integration | feature/current/privacy-orchestrator/story-01-001-project-setup-candle | None | Parallel-safe: true | [core, model-integration] |
-| 01-002 | PII Detection Engine | feature/current/privacy-orchestrator/story-01-002-pii-detection-engine | 01-001 | Parallel-safe: true | [detection-engine] |
-| 01-003 | Transformation Engine | feature/current/privacy-orchestrator/story-01-003-transformation-engine | 01-002 | Parallel-safe: true | [transformation-engine] |
-| 01-004 | Configuration Management | feature/current/privacy-orchestrator/story-01-004-configuration-management | None | Parallel-safe: true | [config] |
-| 01-005 | HTTP Proxy Interface | feature/current/privacy-orchestrator/story-01-005-http-proxy-interface | 01-003, 01-004 | Parallel-safe: true | [proxy-interface] |
-| 01-006 | CLI Interface | feature/current/privacy-orchestrator/story-01-006-cli-interface | 01-003, 01-004 | Parallel-safe: true | [cli] |
+| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
+| -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
+| 01-001 | Project Setup & Candle Integration | feature/current/privacy-orchestrator/story-01-001-project-setup-candle | None | Parallel-safe: true | [core, model-integration] | [~] In-Progress |
+| 01-002 | PII Detection Engine | feature/current/privacy-orchestrator/story-01-002-pii-detection-engine | 01-001 | Parallel-safe: true | [detection-engine] | [ ] Todo |
+| 01-003 | Transformation Engine | feature/current/privacy-orchestrator/story-01-003-transformation-engine | 01-002 | Parallel-safe: true | [transformation-engine] | [ ] Todo |
+| 01-004 | Configuration Management | feature/current/privacy-orchestrator/story-01-004-configuration-management | None | Parallel-safe: true | [config] | [ ] Todo |
+| 01-005 | HTTP Proxy Interface | feature/current/privacy-orchestrator/story-01-005-http-proxy-interface | 01-003, 01-004 | Parallel-safe: true | [proxy-interface] | [ ] Todo |
+| 01-006 | CLI Interface | feature/current/privacy-orchestrator/story-01-006-cli-interface | 01-003, 01-004 | Parallel-safe: true | [cli] | [ ] Todo |
 
 ## Phase 02: Advanced Features
 
-| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules |
-| -------- | ----------- | ------ | ------------ | ------------- | ------- |
-| 02-001 | Advanced Transformation Modes | feature/current/privacy-orchestrator/story-02-001-advanced-transformations | 01-003 | Parallel-safe: true | [transformation-engine] |
-| 02-002 | Context Awareness Engine | feature/current/privacy-orchestrator/story-02-002-context-awareness | 01-002, 01-004 | Parallel-safe: true | [context-engine] |
-| 02-003 | Exception Handling System | feature/current/privacy-orchestrator/story-02-003-exception-handling | 01-004 | Parallel-safe: true | [exception-handler] |
-| 02-004 | TOON Format Integration | feature/current/privacy-orchestrator/story-02-004-toon-format | 01-003 | Parallel-safe: true | [output-formats] |
+| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
+| -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
+| 02-001 | Advanced Transformation Modes | feature/current/privacy-orchestrator/story-02-001-advanced-transformations | 01-003 | Parallel-safe: true | [transformation-engine] | [ ] Todo |
+| 02-002 | Context Awareness Engine | feature/current/privacy-orchestrator/story-02-002-context-awareness | 01-002, 01-004 | Parallel-safe: true | [context-engine] | [ ] Todo |
+| 02-003 | Exception Handling System | feature/current/privacy-orchestrator/story-02-003-exception-handling | 01-004 | Parallel-safe: true | [exception-handler] | [ ] Todo |
+| 02-004 | TOON Format Integration | feature/current/privacy-orchestrator/story-02-004-toon-format | 01-003 | Parallel-safe: true | [output-formats] | [ ] Todo |
 
 ## Phase 03: Management UI & TUI
 
-| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules |
-| -------- | ----------- | ------ | ------------ | ------------- | ------- |
-| 03-001 | Next.js Project Setup | feature/current/privacy-orchestrator/story-03-001-nextjs-setup | None | Parallel-safe: true | [ui] |
-| 03-002 | Configuration Forms & Validation | feature/current/privacy-orchestrator/story-03-002-config-forms | 03-001, 01-004 | Parallel-safe: true | [ui] |
-| 03-003 | Real-time Preview Interface | feature/current/privacy-orchestrator/story-03-003-realtime-preview | 03-002, 01-005 | Parallel-safe: true | [ui] |
-| 03-004 | Analytics Dashboard | feature/current/privacy-orchestrator/story-03-004-analytics-dashboard | 03-001 | Parallel-safe: true | [ui] |
-| 03-005 | TUI Analytics Interface | feature/current/privacy-orchestrator/story-03-005-tui-analytics | 01-006, 02-004 | Parallel-safe: true | [tui] |
+| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
+| -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
+| 03-001 | Next.js Project Setup | feature/current/privacy-orchestrator/story-03-001-nextjs-setup | None | Parallel-safe: true | [ui] | [ ] Todo |
+| 03-002 | Configuration Forms & Validation | feature/current/privacy-orchestrator/story-03-002-config-forms | 03-001, 01-004 | Parallel-safe: true | [ui] | [ ] Todo |
+| 03-003 | Real-time Preview Interface | feature/current/privacy-orchestrator/story-03-003-realtime-preview | 03-002, 01-005 | Parallel-safe: true | [ui] | [ ] Todo |
+| 03-004 | Analytics Dashboard | feature/current/privacy-orchestrator/story-03-004-analytics-dashboard | 03-001 | Parallel-safe: true | [ui] | [ ] Todo |
+| 03-005 | TUI Analytics Interface | feature/current/privacy-orchestrator/story-03-005-tui-analytics | 01-006, 02-004 | Parallel-safe: true | [tui] | [ ] Todo |
 
 ## Phase 04: Integration & Optimization
 
-| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules |
-| -------- | ----------- | ------ | ------------ | ------------- | ------- |
-| 04-001 | Pipeline Integration | feature/current/privacy-orchestrator/story-04-001-pipeline-integration | 01-005 | Parallel-safe: false | [integration] |
-| 04-002 | Performance Optimization | feature/current/privacy-orchestrator/story-04-002-performance-optimization | 01-001, 01-002, 01-003 | Parallel-safe: true | [core, optimization] |
-| 04-003 | Monitoring & Observability | feature/current/privacy-orchestrator/story-04-003-monitoring | 01-005 | Parallel-safe: true | [monitoring] |
+| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
+| -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
+| 04-001 | Pipeline Integration | feature/current/privacy-orchestrator/story-04-001-pipeline-integration | 01-005 | Parallel-safe: false | [integration] | [ ] Todo |
+| 04-002 | Performance Optimization | feature/current/privacy-orchestrator/story-04-002-performance-optimization | 01-001, 01-002, 01-003 | Parallel-safe: true | [core, optimization] | [ ] Todo |
+| 04-003 | Monitoring & Observability | feature/current/privacy-orchestrator/story-04-003-monitoring | 01-005 | Parallel-safe: true | [monitoring] | [ ] Todo |
 
 ## Phase 05: Multi-Tenancy (Future Enhancement)
 
-| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules |
-| -------- | ----------- | ------ | ------------ | ------------- | ------- |
-| 05-001 | Multi-Tenant Architecture | feature/current/privacy-orchestrator/story-05-001-multi-tenant-architecture | None | Parallel-safe: true | [multi-tenant] |
-| 05-002 | Authentication & Authorization | feature/current/privacy-orchestrator/story-05-002-auth-authz | 05-001 | Parallel-safe: true | [auth] |
-| 05-003 | Per-Tenant Configuration | feature/current/privacy-orchestrator/story-05-003-tenant-config | 05-001, 01-004 | Parallel-safe: true | [config] |
-| 05-004 | Usage Tracking & Billing | feature/current/privacy-orchestrator/story-05-004-usage-tracking | 05-001 | Parallel-safe: true | [billing] |
-| 05-005 | Multi-Tenant UI | feature/current/privacy-orchestrator/story-05-005-multi-tenant-ui | 05-002, 03-001 | Parallel-safe: true | [ui] |
+| Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
+| -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
+| 05-001 | Multi-Tenant Architecture | feature/current/privacy-orchestrator/story-05-001-multi-tenant-architecture | None | Parallel-safe: true | [multi-tenant] | [ ] Todo |
+| 05-002 | Authentication & Authorization | feature/current/privacy-orchestrator/story-05-002-auth-authz | 05-001 | Parallel-safe: true | [auth] | [ ] Todo |
+| 05-003 | Per-Tenant Configuration | feature/current/privacy-orchestrator/story-05-003-tenant-config | 05-001, 01-004 | Parallel-safe: true | [config] | [ ] Todo |
+| 05-004 | Usage Tracking & Billing | feature/current/privacy-orchestrator/story-05-004-usage-tracking | 05-001 | Parallel-safe: true | [billing] | [ ] Todo |
+| 05-005 | Multi-Tenant UI | feature/current/privacy-orchestrator/story-05-005-multi-tenant-ui | 05-002, 03-001 | Parallel-safe: true | [ui] | [ ] Todo |
 
 ## Summary
 
