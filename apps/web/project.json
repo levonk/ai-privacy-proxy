@@ -1,0 +1,38 @@
+{
+  "name": "web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/web/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cd apps/web && npm run build"
+      }
+    },
+    "dev": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cd apps/web && npm run dev"
+      }
+    },
+    "start": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cd apps/web && npm run start"
+      }
+    },
+    "lint": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cd apps/web && npm run lint"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:exec",
+      "options": {
+        "command": "cd apps/web && npm run typecheck"
+      }
+    }
+  }
+}
