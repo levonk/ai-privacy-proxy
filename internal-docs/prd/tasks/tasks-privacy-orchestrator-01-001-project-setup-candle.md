@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 1
 parallel_id: 1
 branch: "feature/current/privacy-orchestrator/story-01-001-project-setup-candle"
-status: "in-progress"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: []
