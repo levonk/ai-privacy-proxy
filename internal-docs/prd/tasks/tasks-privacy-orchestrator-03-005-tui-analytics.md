@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 3
 parallel_id: 5
 branch: "feature/current/privacy-orchestrator/story-03-005-tui-analytics"
-status: "todo"
+status: "in_progress"
 assignee: ""
 reviewer: ""
 dependencies: ["01-006", "02-004"]
@@ -27,21 +27,21 @@ Implement terminal user interface (TUI) for analytics display, enabling users to
 
 ## Sub-Tasks
 
-- [ ] Add TUI library dependency to `Cargo.toml` — ratatui or crossterm
-- [ ] Create TUI application structure in `src/tui/app.rs` — main TUI application
-- [ ] Implement TUI layout in `src/tui/layout.rs` — terminal layout management
-- [ ] Build statistics display in `src/tui/stats.rs` — display key metrics
-- [ ] Create real-time updates in `src/tui/realtime.rs` — update TUI with live data
-- [ ] Implement interactive navigation in `src/tui/navigation.rs` — keyboard navigation
-- [ ] Add PII detection display in `src/tui/detection.rs` — detection statistics
-- [ ] Create transformation display in `src/tui/transformation.rs` — transformation metrics
-- [ ] Implement performance display in `src/tui/performance.rs` — performance metrics
-- [ ] Add TUI configuration in `src/tui/config.rs` — TUI settings
-- [ ] Create TUI error handling in `src/tui/error.rs` — TUI-specific errors
-- [ ] Implement TUI color scheme in `src/tui/theme.rs` — terminal colors
-- [ ] Add TUI help system in `src/tui/help.rs` — keyboard shortcuts and help
-- [ ] Write unit tests for TUI components in `src/tui/*.test.rs`
-- [ ] Create TUI documentation in `docs/tui.md`
+- [x] Add TUI library dependency to `Cargo.toml` — ratatui or crossterm
+- [x] Create TUI application structure in `src/tui/app.rs` — main TUI application
+- [x] Implement TUI layout in `src/tui/layout.rs` — terminal layout management
+- [x] Build statistics display in `src/tui/stats.rs` — display key metrics
+- [x] Create real-time updates in `src/tui/realtime.rs` — update TUI with live data
+- [x] Implement interactive navigation in `src/tui/navigation.rs` — keyboard navigation
+- [x] Add PII detection display in `src/tui/detection.rs` — detection statistics
+- [x] Create transformation display in `src/tui/transformation.rs` — transformation metrics
+- [x] Implement performance display in `src/tui/performance.rs` — performance metrics
+- [x] Add TUI configuration in `src/tui/config.rs` — TUI settings
+- [x] Create TUI error handling in `src/tui/error.rs` — TUI-specific errors
+- [x] Implement TUI color scheme in `src/tui/theme.rs` — terminal colors
+- [x] Add TUI help system in `src/tui/help.rs` — keyboard shortcuts and help
+- [x] Write unit tests for TUI components in `src/tui/*.test.rs`
+- [x] Create TUI documentation in `docs/tui.md`
 
 ## Relevant Files
 
@@ -61,14 +61,14 @@ Implement terminal user interface (TUI) for analytics display, enabling users to
 
 ## Acceptance Criteria
 
-- [ ] TUI displays all key metrics
-- [ ] Real-time updates work smoothly
-- [ ] Interactive navigation is intuitive
-- [ ] TUI is responsive and performant
-- [ ] Color scheme is readable and attractive
-- [ ] Help system provides clear guidance
-- [ ] TUI handles terminal resizing gracefully
-- [ ] All unit tests pass
+- [x] TUI displays all key metrics
+- [x] Real-time updates work smoothly
+- [x] Interactive navigation is intuitive
+- [x] TUI is responsive and performant
+- [x] Color scheme is readable and attractive
+- [x] Help system provides clear guidance
+- [x] TUI handles terminal resizing gracefully
+- [x] All unit tests pass
 
 ## Test Plan
 
