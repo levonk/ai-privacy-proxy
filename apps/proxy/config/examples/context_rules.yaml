@@ -1,0 +1,186 @@
+# Context Awareness Engine Configuration Examples
+# This file demonstrates how to configure context-aware PII detection
+
+# Historical date threshold (in years)
+# Dates older than this threshold are considered historical and may be excluded from transformation
+historical_threshold_years: 100
+
+# Public locations list
+# Locations in this list are considered public and may be excluded from transformation
+public_locations:
+  - New York
+  - Los Angeles
+  - Chicago
+  - Houston
+  - Phoenix
+  - Philadelphia
+  - San Antonio
+  - San Diego
+  - Dallas
+  - San Jose
+  - London
+  - Paris
+  - Tokyo
+  - Berlin
+  - Rome
+  - Madrid
+  - Amsterdam
+  - Sydney
+  - Toronto
+  - Vancouver
+  - Singapore
+  - Hong Kong
+  - Dubai
+  - Mumbai
+  - Shanghai
+  - Beijing
+  - Seoul
+  - Moscow
+  - Istanbul
+  - Eiffel Tower
+  - Statue of Liberty
+  - Golden Gate Bridge
+  - Empire State Building
+  - Big Ben
+  - Colosseum
+  - Taj Mahal
+  - Great Wall of China
+  - Sydney Opera House
+  - Mount Everest
+  - Grand Canyon
+  - Yellowstone
+  - Yosemite
+  - Central Park
+  - Hyde Park
+  - Times Square
+  - Piccadilly Circus
+  - Trafalgar Square
+  - Red Square
+  - Tiananmen Square
+
+# User identifiers
+# These identifiers are used to detect when PII refers to the user themselves
+user_identifiers:
+  - john@example.com
+  - John Smith
+  - jsmith
+
+# Business keywords
+# Keywords that indicate business context
+business_keywords:
+  - corporation
+  - company
+  - llc
+  - ltd
+  - inc
+  - enterprise
+  - business
+  - organization
+  - firm
+  - agency
+  - partnership
+  - startup
+  - ceo
+  - cto
+  - cfo
+  - coo
+  - manager
+  - director
+  - executive
+  - employee
+  - staff
+  - team
+  - department
+  - meeting
+  - conference
+  - presentation
+  - report
+  - proposal
+  - contract
+  - agreement
+  - invoice
+  - purchase order
+  - budget
+  - revenue
+  - profit
+  - sales
+  - marketing
+  - business plan
+  - strategic plan
+  - annual report
+  - quarterly report
+  - financial statement
+  - balance sheet
+  - income statement
+  - cash flow
+
+# Personal keywords
+# Keywords that indicate personal context
+personal_keywords:
+  - family
+  - friend
+  - spouse
+  - partner
+  - child
+  - parent
+  - sibling
+  - relative
+  - birthday
+  - anniversary
+  - vacation
+  - holiday
+  - wedding
+  - graduation
+  - personal
+  - private
+  - home
+  - house
+  - apartment
+  - doctor
+  - hospital
+  - medical
+  - health
+  - prescription
+  - treatment
+  - diagnosis
+
+# Confidence thresholds
+high_confidence_threshold: 0.8
+medium_confidence_threshold: 0.5
+
+# Context rules
+# Rules that override context detection based on specific conditions
+rules:
+  # Rule: Always mark emails as historical for certain domains
+  - name: "email_historical_rule"
+    context_type: "HISTORICAL"
+    min_confidence: 0.0
+    pii_types:
+      - "EMAIL"
+    enabled: true
+
+  # Rule: Mark all locations as public if confidence is high
+  - name: "location_public_rule"
+    context_type: "PUBLIC"
+    min_confidence: 0.7
+    pii_types:
+      - "LOCATION"
+    enabled: true
+
+  # Rule: Mark person names as user references if confidence is very high
+  - name: "name_user_reference_rule"
+    context_type: "USER_REFERENCE"
+    min_confidence: 0.9
+    pii_types:
+      - "PERSON_NAME"
+    enabled: false
+
+  # Rule: Default business context for certain PII types
+  - name: "business_context_rule"
+    context_type: "BUSINESS"
+    min_confidence: 0.6
+    pii_types:
+      - "EMAIL"
+      - "PHONE"
+      - "ADDRESS"
+    enabled: true

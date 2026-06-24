@@ -1,0 +1,120 @@
+{
+  "historical_dates": [
+    {
+      "text": "1776-07-04",
+      "expected_context": "HISTORICAL",
+      "description": "US Independence Day"
+    },
+    {
+      "text": "1920-01-01T00:00:00Z",
+      "expected_context": "HISTORICAL",
+      "description": "Early 20th century date"
+    },
+    {
+      "text": "1492-10-12",
+      "expected_context": "HISTORICAL",
+      "description": "Columbus arrival date"
+    }
+  ],
+  "recent_dates": [
+    {
+      "text": "2024-01-01",
+      "expected_context": "PERSONAL",
+      "description": "Recent date"
+    },
+    {
+      "text": "2023-12-25T00:00:00Z",
+      "expected_context": "PERSONAL",
+      "description": "Recent holiday"
+    }
+  ],
+  "public_locations": [
+    {
+      "text": "New York",
+      "expected_context": "PUBLIC",
+      "description": "Major city"
+    },
+    {
+      "text": "Eiffel Tower",
+      "expected_context": "PUBLIC",
+      "description": "Famous landmark"
+    },
+    {
+      "text": "Central Park",
+      "expected_context": "PUBLIC",
+      "description": "Public park"
+    }
+  ],
+  "private_locations": [
+    {
+      "text": "123 Main Street",
+      "expected_context": "PERSONAL",
+      "description": "Private address"
+    },
+    {
+      "text": "My Home",
+      "expected_context": "PERSONAL",
+      "description": "Personal residence"
+    }
+  ],
+  "business_context": [
+    {
+      "text": "The CEO held a meeting with the corporation executives",
+      "expected_context": "BUSINESS",
+      "description": "Business meeting"
+    },
+    {
+      "text": "Submit the annual report and financial statement",
+      "expected_context": "BUSINESS",
+      "description": "Business documents"
+    },
+    {
+      "text": "The company's revenue and profit increased",
+      "expected_context": "BUSINESS",
+      "description": "Business metrics"
+    }
+  ],
+  "personal_context": [
+    {
+      "text": "My family is planning a vacation for my birthday",
+      "expected_context": "PERSONAL",
+      "description": "Personal celebration"
+    },
+    {
+      "text": "Visit the doctor for medical treatment",
+      "expected_context": "PERSONAL",
+      "description": "Personal health"
+    },
+    {
+      "text": "Spending time with friends at home",
+      "expected_context": "PERSONAL",
+      "description": "Personal social"
+    }
+  ],
+  "user_references": [
+    {
+      "text": "john@example.com",
+      "user_identifiers": ["john@example.com"],
+      "expected_context": "USER_REFERENCE",
+      "description": "User's own email"
+    },
+    {
+      "text": "John Smith",
+      "user_identifiers": ["John Smith"],
+      "expected_context": "USER_REFERENCE",
+      "description": "User's own name"
+    }
+  ],
+  "mixed_context": [
+    {
+      "text": "The CEO is planning a family vacation",
+      "expected_context": "BUSINESS",
+      "description": "Mixed business and personal"
+    },
+    {
+      "text": "Meeting at Central Park with friends",
+      "expected_context": "PUBLIC",
+      "description": "Mixed public and personal"
+    }
+  ]
+}

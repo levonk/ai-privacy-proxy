@@ -27,20 +27,20 @@ Implement context awareness engine that applies rule-based and ML-based analysis
 
 ## Sub-Tasks
 
-- [ ] Define context types in `src/context/types.rs` — Historical, Personal, Business, Public, UserReference
-- [ ] Implement historical date detection in `src/context/historical.rs` — detect dates before threshold
-- [ ] Implement public location detection in `src/context/public_locations.rs` — detect known public places
-- [ ] Create user reference detection in `src/context/user_reference.rs` — detect user's own data references
-- [ ] Implement business context detection in `src/context/business.rs` — detect business vs personal context
-- [ ] Add confidence-based context in `src/context/confidence.rs` — use detection confidence for context
-- [ ] Create context rule engine in `src/context/engine.rs` — apply context rules to PII entities
-- [ ] Implement context configuration in `src/context/config.rs` — configure context rules and thresholds
-- [ ] Add context statistics in `src/context/stats.rs` — track context analysis metrics
-- [ ] Create ML-based context stub in `src/context/ml_stub.rs` — structure for future ML integration
-- [ ] Write unit tests for context detection in `src/context/*.test.rs`
-- [ ] Write integration tests for context engine in `src/context/engine.test.rs`
-- [ ] Create context rule examples in `config/examples/context_rules.yaml`
-- [ ] Add context detection test fixtures in `tests/fixtures/context_samples.json`
+- [x] Define context types in `src/context/types.rs` — Historical, Personal, Business, Public, UserReference
+- [x] Implement historical date detection in `src/context/historical.rs` — detect dates before threshold
+- [x] Implement public location detection in `src/context/public_locations.rs` — detect known public places
+- [x] Create user reference detection in `src/context/user_reference.rs` — detect user's own data references
+- [x] Implement business context detection in `src/context/business.rs` — detect business vs personal context
+- [x] Add confidence-based context in `src/context/confidence.rs` — use detection confidence for context
+- [x] Create context rule engine in `src/context/engine.rs` — apply context rules to PII entities
+- [x] Implement context configuration in `src/context/config.rs` — configure context rules and thresholds
+- [x] Add context statistics in `src/context/stats.rs` — track context analysis metrics
+- [x] Create ML-based context stub in `src/context/ml_stub.rs` — structure for future ML integration
+- [x] Write unit tests for context detection in `src/context/*.test.rs`
+- [x] Write integration tests for context engine in `src/context/engine.test.rs`
+- [x] Create context rule examples in `config/examples/context_rules.yaml`
+- [x] Add context detection test fixtures in `tests/fixtures/context_samples.json`
 
 ## Relevant Files
 
@@ -59,15 +59,15 @@ Implement context awareness engine that applies rule-based and ML-based analysis
 
 ## Acceptance Criteria
 
-- [ ] Historical dates are correctly identified and excluded
-- [ ] Public locations are correctly identified and excluded
-- [ ] User references are correctly detected
-- [ ] Business context is correctly identified
-- [ ] Context rules are applied correctly to PII entities
-- [ ] Context configuration is flexible and extensible
-- [ ] Context analysis performance is acceptable
-- [ ] All unit tests pass
-- [ ] Integration tests demonstrate context awareness
+- [x] Historical dates are correctly identified and excluded
+- [x] Public locations are correctly identified and excluded
+- [x] User references are correctly detected
+- [x] Business context is correctly identified
+- [x] Context rules are applied correctly to PII entities
+- [x] Context configuration is flexible and extensible
+- [x] Context analysis performance is acceptable
+- [x] All unit tests pass
+- [x] Integration tests demonstrate context awareness
 
 ## Test Plan
 
