@@ -27,21 +27,21 @@ Build configuration management forms in the Next.js UI for managing PII transfor
 
 ## Sub-Tasks
 
-- [ ] Create PII type configuration form in `ui/src/app/config/pii-types/page.tsx`
-- [ ] Build transformation mode selector in `ui/src/components/forms/TransformationModeSelector.tsx`
-- [ ] Implement confidence threshold slider in `ui/src/components/forms/ConfidenceThreshold.tsx`
-- [ ] Create context rule editor in `ui/src/components/forms/ContextRuleEditor.tsx`
-- [ ] Build exception pattern editor in `ui/src/components/forms/ExceptionPatternEditor.tsx`
-- [ ] Add form validation in `ui/src/lib/validation.ts` — validate configuration before save
-- [ ] Implement configuration preview in `ui/src/components/config/ConfigPreview.tsx`
-- [ ] Create configuration save/load in `ui/src/lib/config-api.ts` — API integration
-- [ ] Add form reset functionality in `ui/src/components/forms/FormReset.tsx`
-- [ ] Build configuration import/export in `ui/src/components/config/ConfigImportExport.tsx`
-- [ ] Create example configuration loader in `ui/src/components/config/ExampleLoader.tsx`
-- [ ] Add form state management in `ui/src/hooks/useConfigForm.ts`
-- [ ] Implement real-time validation feedback in forms
-- [ ] Add configuration diff viewer in `ui/src/components/config/ConfigDiff.tsx`
-- [ ] Write component tests for forms in `ui/src/components/forms/*.test.tsx`
+- [x] Create PII type configuration form in `ui/src/app/config/pii-types/page.tsx`
+- [x] Build transformation mode selector in `ui/src/components/forms/TransformationModeSelector.tsx`
+- [x] Implement confidence threshold slider in `ui/src/components/forms/ConfidenceThreshold.tsx`
+- [x] Create context rule editor in `ui/src/components/forms/ContextRuleEditor.tsx`
+- [x] Build exception pattern editor in `ui/src/components/forms/ExceptionPatternEditor.tsx`
+- [x] Add form validation in `ui/src/lib/validation.ts` — validate configuration before save
+- [x] Implement configuration preview in `ui/src/components/config/ConfigPreview.tsx`
+- [x] Create configuration save/load in `ui/src/lib/config-api.ts` — API integration
+- [x] Add form reset functionality in `ui/src/components/forms/FormReset.tsx`
+- [x] Build configuration import/export in `ui/src/components/config/ConfigImportExport.tsx`
+- [x] Create example configuration loader in `ui/src/components/config/ExampleLoader.tsx`
+- [x] Add form state management in `ui/src/hooks/useConfigForm.ts`
+- [x] Implement real-time validation feedback in forms
+- [x] Add configuration diff viewer in `ui/src/components/config/ConfigDiff.tsx`
+- [x] Write component tests for forms in `ui/src/components/forms/*.test.tsx`
 
 ## Relevant Files
 
@@ -61,15 +61,15 @@ Build configuration management forms in the Next.js UI for managing PII transfor
 
 ## Acceptance Criteria
 
-- [ ] All configuration forms work correctly
-- [ ] Form validation catches invalid configurations
-- [ ] Real-time validation feedback is helpful
-- [ ] Configuration can be saved and loaded
-- [ ] Example configurations can be loaded
-- [ ] Import/export functionality works
-- [ ] Configuration diff shows changes clearly
-- [ ] Forms are responsive and accessible
-- [ ] All component tests pass
+- [x] All configuration forms work correctly
+- [x] Form validation catches invalid configurations
+- [x] Real-time validation feedback is helpful
+- [x] Configuration can be saved and loaded
+- [x] Example configurations can be loaded
+- [x] Import/export functionality works
+- [x] Configuration diff shows changes clearly
+- [x] Forms are responsive and accessible
+- [x] All component tests pass
 
 ## Test Plan
 
