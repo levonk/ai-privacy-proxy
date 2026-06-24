@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 3
 parallel_id: 3
 branch: "feature/current/privacy-orchestrator/story-03-003-realtime-preview"
-status: "todo"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["03-002", "01-005"]
