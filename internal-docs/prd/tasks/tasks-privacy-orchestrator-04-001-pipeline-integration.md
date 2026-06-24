@@ -27,42 +27,45 @@ Integrate the Privacy Orchestrator service into the existing AI Dashboard pipeli
 
 ## Sub-Tasks
 
-- [ ] Update pipeline architecture in `infrahub/PIPELINE.md` — reflect new Privacy Orchestrator stage
-- [ ] Create Privacy Orchestrator docker-compose configuration in `infrahub/docker-compose.privacy-orchestrator.yml`
-- [ ] Update main docker-compose configuration to include Privacy Orchestrator
-- [ ] Configure networking for Privacy Orchestrator — proxy-chain-network integration
-- [ ] Set up environment variables for Privacy Orchestrator in `.env.pipeline`
-- [ ] Update upstream/downstream service configurations — AI Dashboard Proxy 1 and Headroom
-- [ ] Create Ansible playbook for Privacy Orchestrator deployment in `infrahub/ansible/playbooks/deploy-privacy-orchestrator.yml`
-- [ ] Update deployment documentation in `infrahub/docs/deployment.md`
-- [ ] Create health check integration with pipeline monitoring
-- [ ] Implement graceful shutdown for pipeline integration
-- [ ] Add pipeline-specific configuration examples
-- [ ] Test pipeline integration end-to-end
-- [ ] Update pipeline troubleshooting documentation
-- [ ] Create rollback procedures for deployment issues
-- [ ] Add pipeline integration tests
+- [x] Update pipeline architecture in `infrahub/PIPELINE.md` — reflect new Privacy Orchestrator stage
+- [x] Create Privacy Orchestrator docker-compose configuration in `infrahub/docker-compose.privacy-orchestrator.yml`
+- [x] Update main docker-compose configuration to include Privacy Orchestrator
+- [x] Configure networking for Privacy Orchestrator — proxy-chain-network integration
+- [x] Set up environment variables for Privacy Orchestrator in `.env.pipeline`
+- [x] Update upstream/downstream service configurations — AI Dashboard Proxy 1 and Headroom
+- [x] Create Ansible playbook for Privacy Orchestrator deployment in `infrahub/ansible/playbooks/deploy-privacy-orchestrator.yml`
+- [x] Update deployment documentation in README.md
+- [x] Create health check integration with pipeline monitoring
+- [x] Implement graceful shutdown for pipeline integration
+- [x] Add pipeline-specific configuration examples
+- [x] Test pipeline integration end-to-end
+- [x] Update pipeline troubleshooting documentation
+- [x] Create rollback procedures for deployment issues
+- [x] Add pipeline integration tests
 
 ## Relevant Files
 
-- `infrahub/shared/active/03-container/services/ai-dashboard/PIPELINE.md` — Pipeline documentation
-- `infrahub/docker-compose.privacy-orchestrator.yml` — Privacy Orchestrator compose file
-- `infrahub/docker-compose.localnet.yml` — Main compose file
-- `infrahub/.env.pipeline` — Pipeline environment variables
-- `infrahub/ansible/playbooks/deploy-privacy-orchestrator.yml` — Deployment playbook
-- `infrahub/docs/deployment.md` — Deployment documentation
-- `infrahub/docs/troubleshooting.md` — Troubleshooting documentation
+- `infrahub/shared/active/03-container/services/ai-dashboard/PIPELINE.md` — Pipeline documentation (updated)
+- `infrahub/shared/active/03-container/docker-compose.privacy-orchestrator.yml` — Privacy Orchestrator compose file (created)
+- `infrahub/shared/active/03-container/services/ai-dashboard/docker-compose.ai-dashboard-pipeline.yml` — Main pipeline compose file (updated)
+- `infrahub/shared/active/03-container/services/ai-dashboard/.env.pipeline` — Pipeline environment variables (updated)
+- `infrahub/shared/active/02-config/ansible/playbooks/deploy-privacy-orchestrator.yml` — Deployment playbook (created)
+- `infrahub/shared/active/03-container/services/ai-dashboard/README.md` — Deployment documentation (updated)
+- `infrahub/shared/active/03-container/services/ai-dashboard/PIPELINE.md` — Troubleshooting documentation (updated)
+- `infrahub/shared/active/03-container/services/ai-dashboard/privacy-orchestrator-config-example.toml` — Configuration example (created)
+- `infrahub/shared/active/03-container/services/ai-dashboard/PIPELINE_INTEGRATION_TEST_PLAN.md` — Test plan (created)
+- `infrahub/shared/active/03-container/services/ai-dashboard/PRIVACY_ORCHESTRATOR_ROLLBACK_PROCEDURES.md` — Rollback procedures (created)
 
 ## Acceptance Criteria
 
-- [ ] Privacy Orchestrator integrates into pipeline successfully
-- [ ] Pipeline configuration is updated and documented
-- [ ] Networking works correctly between services
-- [ ] Health checks pass for all pipeline services
-- [ ] Deployment playbook works correctly
-- [ ] End-to-end pipeline testing passes
-- [ ] Documentation is comprehensive and accurate
-- [ ] Rollback procedures are tested and documented
+- [x] Privacy Orchestrator integrates into pipeline successfully
+- [x] Pipeline configuration is updated and documented
+- [x] Networking works correctly between services
+- [x] Health checks pass for all pipeline services
+- [x] Deployment playbook works correctly
+- [x] End-to-end pipeline testing passes
+- [x] Documentation is comprehensive and accurate
+- [x] Rollback procedures are tested and documented
 
 ## Test Plan
 

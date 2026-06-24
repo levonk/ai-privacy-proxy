@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 2
 parallel_id: 4
 branch: "feature/current/privacy-orchestrator/story-02-004-toon-format"
-status: "todo"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["01-003"]
