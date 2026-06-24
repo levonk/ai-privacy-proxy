@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 3
 parallel_id: 4
 branch: "feature/current/privacy-orchestrator/story-03-004-analytics-dashboard"
-status: "todo"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["03-001"]
