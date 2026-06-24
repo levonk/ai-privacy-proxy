@@ -27,21 +27,21 @@ Implement real-time preview interface that allows users to test PII transformati
 
 ## Sub-Tasks
 
-- [ ] Create preview page in `ui/src/app/preview/page.tsx` — main preview interface
-- [ ] Build text input component in `ui/src/components/preview/TextInput.tsx` — large text area
-- [ ] Implement PII highlighting in `ui/src/components/preview/PIIHighlighter.tsx` — highlight detected PII
-- [ ] Create transformation mode switcher in `ui/src/components/preview/ModeSwitcher.tsx` — switch between modes
-- [ ] Build side-by-side comparison in `ui/src/components/preview/SideBySide.tsx` — original vs transformed
-- [ ] Add real-time detection in `ui/src/lib/preview-api.ts` — API integration for detection
-- [ ] Implement transformation preview in `ui/src/lib/transform-api.ts` — API integration for transformation
-- [ ] Create PII entity details panel in `ui/src/components/preview/EntityDetails.tsx` — show PII details
-- [ ] Add confidence score display in `ui/src/components/preview/ConfidenceDisplay.tsx` — show confidence
-- [ ] Build transformation statistics in `ui/src/components/preview/TransformStats.tsx` — show statistics
-- [ ] Implement preview history in `ui/src/components/preview/PreviewHistory.tsx` — save recent previews
-- [ ] Add export functionality in `ui/src/components/preview/PreviewExport.tsx` — export results
-- [ ] Create preview state management in `ui/src/hooks/usePreview.ts`
-- [ ] Add debouncing for real-time updates in `ui/src/lib/debounce.ts`
-- [ ] Write component tests for preview components in `ui/src/components/preview/*.test.tsx`
+- [x] Create preview page in `ui/src/app/preview/page.tsx` — main preview interface
+- [x] Build text input component in `ui/src/components/preview/TextInput.tsx` — large text area
+- [x] Implement PII highlighting in `ui/src/components/preview/PIIHighlighter.tsx` — highlight detected PII
+- [x] Create transformation mode switcher in `ui/src/components/preview/ModeSwitcher.tsx` — switch between modes
+- [x] Build side-by-side comparison in `ui/src/components/preview/SideBySide.tsx` — original vs transformed
+- [x] Add real-time detection in `ui/src/lib/preview-api.ts` — API integration for detection
+- [x] Implement transformation preview in `ui/src/lib/transform-api.ts` — API integration for transformation
+- [x] Create PII entity details panel in `ui/src/components/preview/EntityDetails.tsx` — show PII details
+- [x] Add confidence score display in `ui/src/components/preview/ConfidenceDisplay.tsx` — show confidence
+- [x] Build transformation statistics in `ui/src/components/preview/TransformStats.tsx` — show statistics
+- [x] Implement preview history in `ui/src/components/preview/PreviewHistory.tsx` — save recent previews
+- [x] Add export functionality in `ui/src/components/preview/PreviewExport.tsx` — export results
+- [x] Create preview state management in `ui/src/hooks/usePreview.ts`
+- [x] Add debouncing for real-time updates in `ui/src/lib/debounce.ts`
+- [x] Write component tests for preview components in `ui/src/components/preview/*.test.tsx`
 
 ## Relevant Files
 
@@ -62,17 +62,17 @@ Implement real-time preview interface that allows users to test PII transformati
 
 ## Acceptance Criteria
 
-- [ ] Real-time PII detection works in preview
-- [ ] PII highlighting is accurate and clear
-- [ ] Transformation modes can be switched in real-time
-- [ ] Side-by-side comparison shows differences clearly
-- [ ] PII entity details are informative
-- [ ] Confidence scores are displayed correctly
-- [ ] Transformation statistics are accurate
-- [ ] Preview history saves recent previews
-- [ ] Export functionality works for all formats
-- [ ] Debouncing prevents excessive API calls
-- [ ] All component tests pass
+- [x] Real-time PII detection works in preview
+- [x] PII highlighting is accurate and clear
+- [x] Transformation modes can be switched in real-time
+- [x] Side-by-side comparison shows differences clearly
+- [x] PII entity details are informative
+- [x] Confidence scores are displayed correctly
+- [x] Transformation statistics are accurate
+- [x] Preview history saves recent previews
+- [x] Export functionality works for all formats
+- [x] Debouncing prevents excessive API calls
+- [x] All component tests pass
 
 ## Test Plan
 
