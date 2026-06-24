@@ -22,13 +22,13 @@ This index provides a summary of all stories for the Privacy Orchestrator servic
 | 02-001 | Advanced Transformation Modes | feature/current/privacy-orchestrator/story-02-001-advanced-transformations | 01-003 | Parallel-safe: true | [transformation-engine] | [x] Done |
 | 02-002 | Context Awareness Engine | feature/current/privacy-orchestrator/story-02-002-context-awareness | 01-002, 01-004 | Parallel-safe: true | [context-engine] | [x] Done |
 | 02-003 | Exception Handling System | feature/current/privacy-orchestrator/story-02-003-exception-handling | 01-004 | Parallel-safe: true | [exception-handler] | [x] Done |
-| 02-004 | TOON Format Integration | feature/current/privacy-orchestrator/story-02-004-toon-format | 01-003 | Parallel-safe: true | [output-formats] | [~] In-Progress |
+| 02-004 | TOON Format Integration | feature/current/privacy-orchestrator/story-02-004-toon-format | 01-003 | Parallel-safe: true | [output-formats] | [x] Done |
 
 ## Phase 03: Management UI & TUI
 
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
-| 03-001 | Next.js Project Setup | feature/current/privacy-orchestrator/story-03-001-nextjs-setup | None | Parallel-safe: true | [ui] | [ ] Todo |
+| 03-001 | Next.js Project Setup | feature/current/privacy-orchestrator/story-03-001-nextjs-setup | None | Parallel-safe: true | [ui] | [~] In-Progress |
 | 03-002 | Configuration Forms & Validation | feature/current/privacy-orchestrator/story-03-002-config-forms | 03-001, 01-004 | Parallel-safe: true | [ui] | [ ] Todo |
 | 03-003 | Real-time Preview Interface | feature/current/privacy-orchestrator/story-03-003-realtime-preview | 03-002, 01-005 | Parallel-safe: true | [ui] | [ ] Todo |
 | 03-004 | Analytics Dashboard | feature/current/privacy-orchestrator/story-03-004-analytics-dashboard | 03-001 | Parallel-safe: true | [ui] | [ ] Todo |
