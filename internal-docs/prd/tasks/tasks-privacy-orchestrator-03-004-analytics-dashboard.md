@@ -27,21 +27,21 @@ Build analytics dashboard in the Next.js UI to display PII detection statistics,
 
 ## Sub-Tasks
 
-- [ ] Create analytics dashboard page in `ui/src/app/analytics/page.tsx` — main dashboard
-- [ ] Build statistics cards in `ui/src/components/analytics/StatCards.tsx` — key metrics
-- [ ] Implement PII detection chart in `ui/src/components/analytics/DetectionChart.tsx` — detection trends
-- [ ] Create transformation chart in `ui/src/components/analytics/TransformChart.tsx` — transformation stats
-- [ ] Build performance chart in `ui/src/components/analytics/PerformanceChart.tsx` — latency metrics
-- [ ] Add PII type breakdown in `ui/src/components/analytics/PIIBreakdown.tsx` — by PII type
-- [ ] Implement confidence distribution in `ui/src/components/analytics/ConfidenceDist.tsx` — confidence scores
-- [ ] Create time range selector in `ui/src/components/analytics/TimeRangeSelector.tsx` — date range picker
-- [ ] Build real-time updates in `ui/src/lib/analytics-api.ts` — WebSocket or polling
-- [ ] Add export functionality in `ui/src/components/analytics/AnalyticsExport.tsx` — export data
-- [ ] Implement alert system in `ui/src/components/analytics/AlertSystem.tsx` — threshold alerts
-- [ ] Create compliance metrics in `ui/src/components/analytics/ComplianceMetrics.tsx` — compliance status
-- [ ] Add dashboard state management in `ui/src/hooks/useAnalytics.ts`
-- [ ] Implement data caching in `ui/src/lib/analytics-cache.ts`
-- [ ] Write component tests for analytics components in `ui/src/components/analytics/*.test.tsx`
+- [x] Create analytics dashboard page in `ui/src/app/analytics/page.tsx` — main dashboard
+- [x] Build statistics cards in `ui/src/components/analytics/StatCards.tsx` — key metrics
+- [x] Implement PII detection chart in `ui/src/components/analytics/DetectionChart.tsx` — detection trends
+- [x] Create transformation chart in `ui/src/components/analytics/TransformChart.tsx` — transformation stats
+- [x] Build performance chart in `ui/src/components/analytics/PerformanceChart.tsx` — latency metrics
+- [x] Add PII type breakdown in `ui/src/components/analytics/PIIBreakdown.tsx` — by PII type
+- [x] Implement confidence distribution in `ui/src/components/analytics/ConfidenceDist.tsx` — confidence scores
+- [x] Create time range selector in `ui/src/components/analytics/TimeRangeSelector.tsx` — date range picker
+- [x] Build real-time updates in `ui/src/lib/analytics-api.ts` — WebSocket or polling
+- [x] Add export functionality in `ui/src/components/analytics/AnalyticsExport.tsx` — export data
+- [x] Implement alert system in `ui/src/components/analytics/AlertSystem.tsx` — threshold alerts
+- [x] Create compliance metrics in `ui/src/components/analytics/ComplianceMetrics.tsx` — compliance status
+- [x] Add dashboard state management in `ui/src/hooks/useAnalytics.ts`
+- [x] Implement data caching in `ui/src/lib/analytics-cache.ts`
+- [x] Write component tests for analytics components in `ui/src/components/analytics/*.test.tsx`
 
 ## Relevant Files
 
@@ -62,15 +62,15 @@ Build analytics dashboard in the Next.js UI to display PII detection statistics,
 
 ## Acceptance Criteria
 
-- [ ] Dashboard displays all key metrics
-- [ ] Charts render correctly with real-time data
-- [ ] Time range selector works for different periods
-- [ ] Real-time updates function smoothly
-- [ ] Export functionality works for all data
-- [ ] Alert system triggers on thresholds
-- [ ] Compliance metrics are accurate
-- [ ] Dashboard is responsive and performant
-- [ ] All component tests pass
+- [x] Dashboard displays all key metrics
+- [x] Charts render correctly with real-time data
+- [x] Time range selector works for different periods
+- [x] Real-time updates function smoothly
+- [x] Export functionality works for all data
+- [x] Alert system triggers on thresholds
+- [x] Compliance metrics are accurate
+- [x] Dashboard is responsive and performant
+- [x] All component tests pass
 
 ## Test Plan
 
