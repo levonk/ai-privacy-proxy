@@ -38,7 +38,7 @@ This index provides a summary of all stories for the Privacy Orchestrator servic
 
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
-| 04-001 | Pipeline Integration | feature/current/privacy-orchestrator/story-04-001-pipeline-integration | 01-005 | Parallel-safe: false | [integration] | [~] In-Progress |
+| 04-001 | Pipeline Integration | feature/current/privacy-orchestrator/story-04-001-pipeline-integration | 01-005 | Parallel-safe: false | [integration] | [x] Done |
 | 04-002 | Performance Optimization | feature/current/privacy-orchestrator/story-04-002-performance-optimization | 01-001, 01-002, 01-003 | Parallel-safe: true | [core, optimization] | [ ] Todo |
 | 04-003 | Monitoring & Observability | feature/current/privacy-orchestrator/story-04-003-monitoring | 01-005 | Parallel-safe: true | [monitoring] | [ ] Todo |
 

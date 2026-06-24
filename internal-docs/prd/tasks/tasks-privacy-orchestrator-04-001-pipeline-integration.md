@@ -7,7 +7,7 @@ prd_file: "internal-docs/feature/privacy-orchestrator/prd-privacy-orchestrator.m
 phase: 4
 parallel_id: 1
 branch: "feature/current/privacy-orchestrator/story-04-001-pipeline-integration"
-status: "todo"
+status: "done"
 assignee: ""
 reviewer: ""
 dependencies: ["01-005"]
