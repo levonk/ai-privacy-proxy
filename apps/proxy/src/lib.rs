@@ -3,6 +3,7 @@ pub mod config;
 pub mod context;
 pub mod core;
 pub mod detection;
+pub mod exception;
 pub mod model;
 pub mod proxy;
 pub mod transformation;

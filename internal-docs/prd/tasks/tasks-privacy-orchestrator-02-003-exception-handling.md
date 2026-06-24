@@ -27,19 +27,19 @@ Implement comprehensive exception handling system that supports regex-based patt
 
 ## Sub-Tasks
 
-- [ ] Define exception types in `src/exception/types.rs` — RegexPattern, PIITypeException, GlobalException
-- [ ] Implement regex pattern matching in `src/exception/regex.rs` — match and apply regex exceptions
-- [ ] Create PII-type exception lists in `src/exception/pii_type.rs` — per-type exception patterns
-- [ ] Implement global exception patterns in `src/exception/global.rs` — global exception rules
-- [ ] Add exception validation in `src/exception/validation.rs` — validate exception patterns for security
-- [ ] Create exception engine in `src/exception/engine.rs` — coordinate exception processing
-- [ ] Implement exception configuration in `src/exception/config.rs` — configure exception rules
-- [ ] Add exception statistics in `src/exception/stats.rs` — track exception metrics
-- [ ] Implement exception priority in `src/exception/priority.rs` — handle conflicting exceptions
-- [ ] Write unit tests for exception handling in `src/exception/*.test.rs`
-- [ ] Write integration tests for exception engine in `src/exception/engine.test.rs`
-- [ ] Create exception configuration examples in `config/examples/exceptions.yaml`
-- [ ] Add security tests for regex patterns in `tests/exception_security.test.rs`
+- [x] Define exception types in `src/exception/types.rs` — RegexPattern, PIITypeException, GlobalException
+- [x] Implement regex pattern matching in `src/exception/regex.rs` — match and apply regex exceptions
+- [x] Create PII-type exception lists in `src/exception/pii_type.rs` — per-type exception patterns
+- [x] Implement global exception patterns in `src/exception/global.rs` — global exception rules
+- [x] Add exception validation in `src/exception/validation.rs` — validate exception patterns for security
+- [x] Create exception engine in `src/exception/engine.rs` — coordinate exception processing
+- [x] Implement exception configuration in `src/exception/config.rs` — configure exception rules
+- [x] Add exception statistics in `src/exception/stats.rs` — track exception metrics
+- [x] Implement exception priority in `src/exception/priority.rs` — handle conflicting exceptions
+- [x] Write unit tests for exception handling in `src/exception/*.test.rs`
+- [x] Write integration tests for exception engine in `src/exception/engine.test.rs`
+- [x] Create exception configuration examples in `config/examples/exceptions.yaml`
+- [x] Add security tests for regex patterns in `tests/exception_security.test.rs`
 
 ## Relevant Files
 
@@ -57,15 +57,15 @@ Implement comprehensive exception handling system that supports regex-based patt
 
 ## Acceptance Criteria
 
-- [ ] Regex patterns correctly match and exclude content
-- [ ] PII-type exceptions work per type
-- [ ] Global exceptions apply across all PII types
-- [ ] Exception validation prevents malicious patterns
-- [ ] Exception priority resolves conflicts correctly
-- [ ] Exception configuration is flexible and secure
-- [ ] Exception processing performance is acceptable
-- [ ] All unit tests pass
-- [ ] Security tests prevent regex injection attacks
+- [x] Regex patterns correctly match and exclude content
+- [x] PII-type exceptions work per type
+- [x] Global exceptions apply across all PII types
+- [x] Exception validation prevents malicious patterns
+- [x] Exception priority resolves conflicts correctly
+- [x] Exception configuration is flexible and secure
+- [x] Exception processing performance is acceptable
+- [x] All unit tests pass
+- [x] Security tests prevent regex injection attacks
 
 ## Test Plan
 

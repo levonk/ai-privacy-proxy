@@ -1,0 +1,149 @@
+# Exception Configuration Examples
+# This file demonstrates how to configure exception handling for PII transformation
+
+# Priority strategy for resolving conflicting exceptions
+# Options: highest_priority, lowest_priority, first_match, last_match
+priority_strategy: highest_priority
+
+# Validation settings
+validation:
+  max_complexity: 1000
+  max_pattern_length: 1000
+  strict_mode: false
+
+# Regex pattern exceptions
+# These patterns match specific text that should be excluded from transformation
+regex_patterns:
+  - id: company_email_pattern
+    pattern: '\b[A-Za-z0-9._%+-]+@example\.com\b'
+    description: 'Exclude company email addresses from transformation'
+    priority: 10
+    case_sensitive: false
+    max_matches: null
+
+  - id: internal_phone_pattern
+    pattern: '\b555-\d{3}-\d{4}\b'
+    description: 'Exclude internal phone numbers from transformation'
+    priority: 5
+    case_sensitive: false
+    max_matches: null
+
+  - id: test_accounts_pattern
+    pattern: '\b(test|demo|sample)@.*\.(com|org|net)\b'
+    description: 'Exclude test/demo/sample accounts from transformation'
+    priority: 8
+    case_sensitive: false
+    max_matches: 100
+
+  - id: high_priority_exception
+    pattern: '\bCRITICAL_DATA\b'
+    description: 'High priority exception for critical data markers'
+    priority: 100
+    case_sensitive: true
+    max_matches: null
+
+  - id: low_priority_exception
+    pattern: '\boptional\b'
+    description: 'Low priority exception for optional content'
+    priority: 1
+    case_sensitive: false
+    max_matches: null
+
+  - id: complex_email_pattern
+    pattern: '\b[A-Za-z0-9._%+-]+@(example|test|demo|internal)\.(com|org|net|corp)\b'
+    description: 'Complex pattern matching multiple domains and TLDs'
+    priority: 20
+    case_sensitive: false
+    max_matches: 50
+
+# PII-type specific exceptions
+# These exceptions apply only to specific PII types
+pii_type_exceptions:
+  - id: corporate_emails
+    pii_type: email
+    patterns:
+      - '\b[A-Za-z0-9._%+-]+@(example|test|demo)\.com\b'
+      - '\b[A-Za-z0-9._%+-]+@internal\.corp\b'
+    description: 'Exclude corporate email addresses from email PII transformation'
+    priority: 10
+
+  - id: public_phone_numbers
+    pii_type: phone
+    patterns:
+      - '\b\d{3}-555-\d{4}\b'  # Numbers with 555 prefix (often used as examples)
+      - '\b1-800-\d{3}-\d{4}\b'  # Toll-free numbers
+    description: 'Exclude public phone numbers from phone PII transformation'
+    priority: 5
+
+  - id: generic_addresses
+    pii_type: address
+    patterns:
+      - '\b\d+\s+(Main|First|Second|Oak|Maple|Pine)\s+(Street|St|Ave|Avenue|Road|Rd|Blvd|Boulevard)\b'
+    description: 'Exclude generic street addresses from address PII transformation'
+    priority: 7
+
+  - id: common_names
+    pii_type: name
+    patterns:
+      - '\b(John|Jane|Smith|Doe|Johnson|Williams)\b'
+    description: 'Exclude very common names from name PII transformation'
+    priority: 3
+
+  - id: comprehensive_email_exceptions
+    pii_type: email
+    patterns:
+      - '\b[A-Za-z0-9._%+-]+@example\.com\b'
+      - '\b[A-Za-z0-9._%+-]+@test\.org\b'
+      - '\b[A-Za-z0-9._%+-]+@demo\.net\b'
+      - '\b[A-Za-z0-9._%+-]+@internal\.corp\b'
+      - '\b[A-Za-z0-9._%+-]+@(noreply|no-reply|donotreply)\.com\b'
+    description: 'Comprehensive email exception list covering multiple domains'
+    priority: 15
+
+# Global exceptions
+# These exceptions apply to all PII types
+global_exceptions:
+  - id: company_names
+    patterns:
+      - '\bAcme Corp\b'
+      - '\bGlobex Inc\b'
+      - '\bSoylent Corp\b'
+      - '\bUmbrella Corporation\b'
+    description: 'Exclude known company names from all PII transformation'
+    priority: 15
+    apply_to_all_contexts: true
+
+  - id: brand_names
+    patterns:
+      - '\bCoca-Cola\b'
+      - '\bApple Inc\b'
+      - '\bMicrosoft\b'
+      - '\bGoogle\b'
+    description: 'Exclude well-known brand names from all PII transformation'
+    priority: 12
+    apply_to_all_contexts: true
+
+  - id: public_figures
+    patterns:
+      - '\bJohn Doe\b'
+      - '\bJane Smith\b'
+    description: 'Exclude placeholder names used in examples from all PII transformation'
+    priority: 8
+    apply_to_all_contexts: true
+
+  - id: sample_data
+    patterns:
+      - '\b(123|456|789)-\d{2}-\d{4}\b'  # Sample SSN patterns
+      - '\b\d{3}-\d{2}-\d{4}\b'  # Generic SSN pattern (use with caution)
+    description: 'Exclude sample data patterns from all PII transformation'
+    priority: 6
+    apply_to_all_contexts: false
+
+  - id: context_sensitive_exception
+    patterns:
+      - '\bplaceholder\b'
+      - '\bsample\b'
+      - '\bexample\b'
+    description: 'Exception for placeholder/sample/example text'
+    priority: 10
+    apply_to_all_contexts: false  # Only applies in specific contexts
