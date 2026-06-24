@@ -10,6 +10,7 @@ pub mod config;
 pub mod error;
 pub mod logging;
 pub mod pool;
+pub mod toon;
 
 #[cfg(test)]
 mod integration_test;

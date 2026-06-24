@@ -1,35 +1,25 @@
+use crate::detection::result::DetectionResult;
+use crate::toon::{ToonConfig, ToonFormatter};
 use anyhow::Result;
-use serde::Serialize;
 
-#[derive(Serialize, Debug)]
-pub struct ToonOutput {
-    pub version: String,
-    pub timestamp: String,
-    pub data: ToonData,
+/// Format detection result as TOON for CLI output
+pub fn format_toon(result: DetectionResult, config: Option<ToonConfig>) -> Result<String> {
+    let formatter = match config {
+        Some(cfg) => ToonFormatter::with_config(cfg),
+        None => ToonFormatter::new(),
+    };
+
+    formatter.format(result)
 }
 
-#[derive(Serialize, Debug)]
-pub struct ToonData {
-    pub pii_entities: Vec<ToonEntity>,
-    pub transformed_text: Option<String>,
-    pub statistics: Option<ToonStats>,
+/// Format detection result as compact TOON for CLI output
+pub fn format_toon_compact(result: DetectionResult) -> Result<String> {
+    let formatter = ToonFormatter::with_config(ToonConfig::compact());
+    formatter.format(result)
 }
 
-#[derive(Serialize, Debug)]
-pub struct ToonEntity {
-    pub entity_type: String,
-    pub text: String,
-    pub start: usize,
-    pub end: usize,
-    pub confidence: f64,
-}
-
-#[derive(Serialize, Debug)]
-pub struct ToonStats {
-    pub total_entities: usize,
-    pub by_type: std::collections::HashMap<String, usize>,
-}
-
-pub fn format_toon(data: ToonOutput) -> Result<String> {
-    Ok(serde_json::to_string_pretty(&data)?)
+/// Format detection result as pretty TOON for CLI output
+pub fn format_toon_pretty(result: DetectionResult) -> Result<String> {
+    let formatter = ToonFormatter::with_config(ToonConfig::pretty());
+    formatter.format(result)
 }

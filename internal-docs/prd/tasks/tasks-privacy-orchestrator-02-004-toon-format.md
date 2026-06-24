@@ -27,18 +27,18 @@ Integrate TOON (Token-Oriented Object Notation) format support for AI-optimized 
 
 ## Sub-Tasks
 
-- [ ] Add TOON library dependency to `Cargo.toml` — Rust TOON implementation
-- [ ] Define TOON output structures in `src/toon/types.rs` — TOON-compatible data structures
-- [ ] Implement TOON serialization in `src/toon/serialize.rs` — convert results to TOON format
-- [ ] Create TOON output formatter in `src/toon/formatter.rs` — format PII detection results in TOON
-- [ ] Add TOON configuration in `src/toon/config.rs` — configure TOON output options
-- [ ] Implement TOON validation in `src/toon/validation.rs` — validate TOON output
-- [ ] Create TOON CLI output in `src/cli/toon.rs` — integrate TOON with CLI commands
-- [ ] Add TOON HTTP endpoint in `src/proxy/toon.rs` — optional TOON format endpoint
-- [ ] Write unit tests for TOON serialization in `src/toon/*.test.rs`
-- [ ] Write integration tests for TOON output in `src/toon/integration.test.rs`
-- [ ] Create TOON output examples in `examples/toon/`
-- [ ] Add TOON format documentation in `docs/toon_format.md`
+- [x] Add TOON library dependency to `Cargo.toml` — Rust TOON implementation
+- [x] Define TOON output structures in `src/toon/types.rs` — TOON-compatible data structures
+- [x] Implement TOON serialization in `src/toon/serialize.rs` — convert results to TOON format
+- [x] Create TOON output formatter in `src/toon/formatter.rs` — format PII detection results in TOON
+- [x] Add TOON configuration in `src/toon/config.rs` — configure TOON output options
+- [x] Implement TOON validation in `src/toon/validation.rs` — validate TOON output
+- [x] Create TOON CLI output in `src/cli/toon.rs` — integrate TOON with CLI commands
+- [x] Add TOON HTTP endpoint in `src/proxy/toon.rs` — optional TOON format endpoint
+- [x] Write unit tests for TOON serialization in `src/toon/*.test.rs`
+- [x] Write integration tests for TOON output in `src/toon/integration.test.rs`
+- [x] Create TOON output examples in `examples/toon/`
+- [x] Add TOON format documentation in `docs/toon_format.md`
 
 ## Relevant Files
 
@@ -54,14 +54,14 @@ Integrate TOON (Token-Oriented Object Notation) format support for AI-optimized 
 
 ## Acceptance Criteria
 
-- [ ] PII detection results can be serialized to TOON format
-- [ ] TOON output is valid per TOON specification
-- [ ] CLI can output results in TOON format
-- [ ] HTTP endpoint can return TOON format (optional)
-- [ ] TOON output maintains all detection information
-- [ ] TOON serialization is efficient and fast
-- [ ] All unit tests pass
-- [ ] Integration tests demonstrate TOON functionality
+- [x] PII detection results can be serialized to TOON format
+- [x] TOON output is valid per TOON specification
+- [x] CLI can output results in TOON format
+- [x] HTTP endpoint can return TOON format (optional)
+- [x] TOON output maintains all detection information
+- [x] TOON serialization is efficient and fast
+- [x] All unit tests pass
+- [x] Integration tests demonstrate TOON functionality
 
 ## Test Plan
 

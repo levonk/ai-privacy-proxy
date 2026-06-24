@@ -1,0 +1,14 @@
+format_version:"1.0"
+timestamp:"2024-06-23T17:00:00Z"
+results:
+  entities[1]{pii_type,start,end,confidence,value}:
+    EMAIL,0,19,0.95,alice@example.com
+  metadata:
+    model_version:"1.0.0"
+    timestamp:"2024-06-23T17:00:00Z"
+    processing_time_ms:10
+    text_length:19
+    entity_count:1
+    cache_hit:false
+  statistics[1]{pii_type,count,avg_confidence,max_confidence,min_confidence}:
+    EMAIL,1,0.95,0.95,0.95

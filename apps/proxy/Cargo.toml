@@ -45,8 +45,8 @@ md5 = "0.7"
 rand = "0.8"
 bytes = "1.5"
 
-# TOON format (future)
-# toon = { version = "0.1", optional = true }
+# TOON format
+toon-format = "0.4"
 
 [dev-dependencies]
 criterion = "0.5"

@@ -1,0 +1,12 @@
+format_version: "1.0"
+timestamp: "2024-06-23T17:00:00Z"
+results:
+  entities[0]:
+  metadata:
+    model_version: "1.0.0"
+    timestamp: "2024-06-23T17:00:00Z"
+    processing_time_ms: 5
+    text_length: 0
+    entity_count: 0
+    cache_hit: false
+  statistics[0]:
