@@ -46,7 +46,7 @@ This index provides a summary of all stories for the Privacy Orchestrator servic
 
 | Story ID | Story Title | Branch | Dependencies | Parallel-safe | Modules | Status |
 | -------- | ----------- | ------ | ------------ | ------------- | ------- | ------ |
-| 05-001 | Multi-Tenant Architecture | feature/current/privacy-orchestrator/story-05-001-multi-tenant-architecture | None | Parallel-safe: true | [multi-tenant] | [ ] Todo |
+| 05-001 | Multi-Tenant Architecture | feature/current/privacy-orchestrator/story-05-001-multi-tenant-architecture | None | Parallel-safe: true | [multi-tenant] | [~] In-Progress |
 | 05-002 | Authentication & Authorization | feature/current/privacy-orchestrator/story-05-002-auth-authz | 05-001 | Parallel-safe: true | [auth] | [ ] Todo |
 | 05-003 | Per-Tenant Configuration | feature/current/privacy-orchestrator/story-05-003-tenant-config | 05-001, 01-004 | Parallel-safe: true | [config] | [ ] Todo |
 | 05-004 | Usage Tracking & Billing | feature/current/privacy-orchestrator/story-05-004-usage-tracking | 05-001 | Parallel-safe: true | [billing] | [ ] Todo |
