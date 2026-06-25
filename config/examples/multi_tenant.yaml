@@ -1,0 +1,416 @@
+# Multi-Tenant Configuration Examples
+# 
+# This file provides example configurations for multi-tenant setup in the Privacy Orchestrator.
+# These examples show how to configure different tenant scenarios.
+
+# Example 1: Basic Tenant Configuration
+basic_tenant:
+  # Tenant identification
+  name: "Example Company"
+  slug: "example-company"
+  contact_email: "admin@example-company.com"
+  
+  # Tenant limits
+  max_users: 100
+  storage_quota_bytes: 1073741824  # 1GB
+  
+  # PII Detection Configuration
+  pii_detection_enabled: true
+  confidence_thresholds:
+    default: 0.7
+    SSN: 0.9
+    CreditCard: 0.85
+    Email: 0.6
+    Phone: 0.6
+  
+  # Transformation Configuration
+  transformation_enabled: true
+  transformation_rules:
+    default: "mask"
+    SSN: "redact"
+    CreditCard: "tokenize"
+  
+  # PII Type Filtering
+  allowed_pii_types:
+    - "Email"
+    - "Phone"
+    - "SSN"
+    - "CreditCard"
+  
+  blocked_pii_types:
+    - "IPAddress"
+    - "MACAddress"
+  
+  # Context Rules
+  context_rules:
+    Email:
+      required_context:
+        - "@"
+      forbidden_context:
+        - "example.com"
+        - "test.com"
+      boost_keywords:
+        - "email"
+        - "contact"
+  
+  # Logging Configuration
+  log_pii_content: false  # Security: Keep false in production
+  
+  # Retention Policy
+  retention_days: 30
+  
+  # TOON Format
+  toon_enabled: false
+  
+  # Custom Settings
+  settings:
+    compliance_level: "standard"
+    data_residency: "US"
+
+# Example 2: High-Security Tenant
+high_security_tenant:
+  name: "Secure Corp"
+  slug: "secure-corp"
+  contact_email: "security@secure-corp.com"
+  
+  max_users: 50
+  storage_quota_bytes: 536870912  # 512MB
+  
+  pii_detection_enabled: true
+  confidence_thresholds:
+    default: 0.8
+    SSN: 0.95
+    CreditCard: 0.9
+    BankAccount: 0.9
+  
+  transformation_enabled: true
+  transformation_rules:
+    default: "redact"
+    SSN: "hash"
+    CreditCard: "tokenize"
+    BankAccount: "redact"
+  
+  allowed_pii_types:
+    - "SSN"
+    - "CreditCard"
+    - "BankAccount"
+    - "Email"
+    - "Phone"
+  
+  blocked_pii_types: []
+  
+  context_rules:
+    SSN:
+      required_context:
+        - "social"
+        - "security"
+      boost_keywords:
+        - "ssn"
+        - "social security"
+  
+  log_pii_content: false
+  retention_days: 7  # Shorter retention for security
+  toon_enabled: true
+  
+  settings:
+    compliance_level: "high"
+    data_residency: "EU"
+    encryption_at_rest: true
+    audit_logging: true
+
+# Example 3: Development/Test Tenant
+development_tenant:
+  name: "Dev Environment"
+  slug: "dev-environment"
+  contact_email: "dev@company.com"
+  
+  max_users: 10
+  storage_quota_bytes: 268435456  # 256MB
+  
+  pii_detection_enabled: true
+  confidence_thresholds:
+    default: 0.5  # Lower threshold for testing
+  
+  transformation_enabled: true
+  transformation_rules:
+    default: "mask"
+  
+  allowed_pii_types: []  # Allow all types for testing
+  blocked_pii_types: []
+  
+  context_rules: {}
+  
+  log_pii_content: true  # OK for development
+  retention_days: 1  # Short retention for dev
+  toon_enabled: true
+  
+  settings:
+    compliance_level: "none"
+    data_residency: "any"
+    debug_mode: true
+
+# Example 4: Compliance-Focused Tenant (GDPR)
+compliance_tenant:
+  name: "GDPR Compliant"
+  slug: "gdpr-compliant"
+  contact_email: "dpo@gdpr-company.com"
+  
+  max_users: 200
+  storage_quota_bytes: 2147483648  # 2GB
+  
+  pii_detection_enabled: true
+  confidence_thresholds:
+    default: 0.75
+    SSN: 0.9
+    Email: 0.7
+    Phone: 0.7
+  
+  transformation_enabled: true
+  transformation_rules:
+    default: "pseudonymize"
+    Email: "hash"
+    Phone: "mask"
+  
+  allowed_pii_types:
+    - "Email"
+    - "Phone"
+    - "Address"
+  
+  blocked_pii_types:
+    - "SSN"  # Not processed in EU
+  
+  context_rules:
+    Email:
+      required_context:
+        - "@"
+      forbidden_context:
+        - "test.com"
+        - "example.com"
+  
+  log_pii_content: false
+  retention_days: 90  # GDPR-compliant retention
+  toon_enabled: true
+  
+  settings:
+    compliance_level: "GDPR"
+    data_residency: "EU"
+    right_to_erasure: true
+    data_portability: true
+    consent_management: true
+
+# Example 5: Minimal Configuration
+minimal_tenant:
+  name: "Minimal Setup"
+  slug: "minimal"
+  contact_email: "admin@minimal.com"
+  
+  max_users: 25
+  storage_quota_bytes: 536870912  # 512MB
+  
+  # Use all defaults
+  pii_detection_enabled: true
+  transformation_enabled: true
+  log_pii_content: false
+  retention_days: 30
+  toon_enabled: false
+  
+  settings:
+    basic_mode: true
+
+# Routing Configuration Examples
+routing:
+  # Header-based routing (recommended)
+  header_routing:
+    primary_strategy: "Header"
+    fallback_strategies:
+      - "Subdomain"
+      - "Query"
+    header_name: "X-Tenant-ID"
+    query_param: "tenant"
+  
+  # Subdomain-based routing
+  subdomain_routing:
+    primary_strategy: "Subdomain"
+    fallback_strategies:
+      - "Header"
+    header_name: "X-Tenant-ID"
+  
+  # Path-based routing
+  path_routing:
+    primary_strategy: "Path"
+    fallback_strategies:
+      - "Header"
+    path_prefix: "/tenant"
+    header_name: "X-Tenant-ID"
+
+# Isolation Configuration Examples
+isolation:
+  # Strict isolation (separate databases)
+  strict:
+    isolation_level: "Strict"
+    encrypt_at_rest: true
+    encryption_key_id: "key-id-1"
+  
+  # Schema-level isolation
+  schema:
+    isolation_level: "Schema"
+    schema_name: "tenant_{tenant_id}"
+    encrypt_at_rest: false
+  
+  # Row-level isolation (default)
+  row_level:
+    isolation_level: "RowLevel"
+    encrypt_at_rest: false
+
+# Backup Configuration Examples
+backup:
+  # Automated backup schedule
+  schedule:
+    enabled: true
+    interval_hours: 24
+    retention_days: 30
+    include_config: true
+  
+  # Manual backup options
+  manual:
+    description: "Pre-migration backup"
+    include_config: true
+    compress: true
+
+# Migration Configuration Examples
+migration:
+  # Full migration
+  full_migration:
+    migration_type: "Full"
+    validate_data: true
+    create_backup: true
+    options:
+      migrate_users: true
+      migrate_config: true
+      migrate_roles: true
+      preserve_user_ids: false
+      preserve_role_ids: false
+  
+  # Users-only migration
+  users_migration:
+    migration_type: "UsersOnly"
+    validate_data: true
+    create_backup: true
+    options:
+      migrate_users: true
+      migrate_config: false
+      migrate_roles: false
+      preserve_user_ids: false
+  
+  # Configuration-only migration
+  config_migration:
+    migration_type: "ConfigOnly"
+    validate_data: true
+    create_backup: false
+    options:
+      migrate_users: false
+      migrate_config: true
+      migrate_roles: false
+
+# Metrics Configuration Examples
+metrics:
+  # Per-tenant metrics
+  tenant_metrics:
+    enabled: true
+    collection_interval_seconds: 60
+    retention_days: 90
+  
+  # Aggregated metrics
+  aggregated_metrics:
+    enabled: true
+    export_prometheus: true
+    prometheus_port: 9090
+  
+  # Historical metrics
+  historical:
+    enabled: true
+    max_snapshots: 1000
+    retention_days: 365
+
+# Validation Configuration Examples
+validation:
+  # Tenant validation
+  tenant:
+    validate_slug: true
+    validate_email: true
+    reserved_slugs:
+      - "www"
+      - "api"
+      - "admin"
+      - "system"
+      - "default"
+  
+  # User validation
+  user:
+    validate_email: true
+    validate_name: true
+    max_name_length: 100
+  
+  # Configuration validation
+  config:
+    validate_thresholds: true
+    validate_retention: true
+    warn_on_pii_logging: true
+
+# Role Configuration Examples
+roles:
+  # Admin role
+  admin:
+    name: "Admin"
+    description: "Full administrative access"
+    permissions:
+      - "Administer"
+      - "Configure"
+      - "ManageUsers"
+      - "ReadPII"
+      - "WritePII"
+      - "DeletePII"
+      - "Analytics"
+  
+  # User role
+  user:
+    name: "User"
+    description: "Standard user access"
+    permissions:
+      - "ReadPII"
+      - "WritePII"
+      - "Analytics"
+  
+  # Read-only role
+  readonly:
+    name: "ReadOnly"
+    description: "Read-only access"
+    permissions:
+      - "ReadPII"
+      - "Analytics"
+  
+  # Auditor role
+  auditor:
+    name: "Auditor"
+    description: "Audit and compliance access"
+    permissions:
+      - "ReadPII"
+      - "Analytics"
+      - "Configure"
+
+# Lifecycle Configuration Examples
+lifecycle:
+  # Automatic suspension
+  auto_suspend:
+    enabled: false
+    inactive_days: 90
+  
+  # Automatic deletion
+  auto_delete:
+    enabled: false
+    pending_deletion_days: 30
+  
+  # User lifecycle
+  user_lifecycle:
+    max_inactive_days: 180
+    require_email_verification: true

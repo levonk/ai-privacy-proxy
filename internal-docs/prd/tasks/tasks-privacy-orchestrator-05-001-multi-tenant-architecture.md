@@ -27,21 +27,21 @@ Design and implement the foundational multi-tenant architecture that enables ten
 
 ## Sub-Tasks
 
-- [ ] Define tenant data structures in `src/multi_tenant/types.rs` — Tenant, User, Role entities
-- [ ] Implement tenant context in `src/multi_tenant/context.rs` — tenant-aware request context
-- [ ] Create tenant storage in `src/multi_tenant/storage.rs` — database schema and operations
-- [ ] Build tenant isolation in `src/multi_tenant/isolation.rs` — data and configuration isolation
-- [ ] Implement tenant routing in `src/multi_tenant/routing.rs` — route requests to correct tenant context
-- [ ] Add tenant configuration in `src/multi_tenant/config.rs` — per-tenant configuration management
-- [ ] Create tenant lifecycle in `src/multi_tenant/lifecycle.rs` — tenant creation, deletion, suspension
-- [ ] Implement tenant metrics in `src/multi_tenant/metrics.rs` — per-tenant usage metrics
-- [ ] Add tenant validation in `src/multi_tenant/validation.rs` — tenant-specific validation rules
-- [ ] Create tenant migration in `src/multi_tenant/migration.rs` — data migration between tenants
-- [ ] Implement tenant backup in `src/multi_tenant/backup.rs` — backup and restore per tenant
-- [ ] Add tenant testing utilities in `src/multi_tenant/testing.rs` — multi-tenant testing support
-- [ ] Write unit tests for tenant components in `src/multi_tenant/*.test.rs`
-- [ ] Create multi-tenant architecture documentation in `docs/multi_tenant_architecture.md`
-- [ ] Add tenant configuration examples in `config/examples/multi_tenant.yaml`
+- [x] Define tenant data structures in `src/multi_tenant/types.rs` — Tenant, User, Role entities
+- [x] Implement tenant context in `src/multi_tenant/context.rs` — tenant-aware request context
+- [x] Create tenant storage in `src/multi_tenant/storage.rs` — database schema and operations
+- [x] Build tenant isolation in `src/multi_tenant/isolation.rs` — data and configuration isolation
+- [x] Implement tenant routing in `src/multi_tenant/routing.rs` — route requests to correct tenant context
+- [x] Add tenant configuration in `src/multi_tenant/config.rs` — per-tenant configuration management
+- [x] Create tenant lifecycle in `src/multi_tenant/lifecycle.rs` — tenant creation, deletion, suspension
+- [x] Implement tenant metrics in `src/multi_tenant/metrics.rs` — per-tenant usage metrics
+- [x] Add tenant validation in `src/multi_tenant/validation.rs` — tenant-specific validation rules
+- [x] Create tenant migration in src/multi_tenant/migration.rs — data migration between tenants
+- [x] Implement tenant backup in src/multi_tenant/backup.rs — backup and restore per tenant
+- [x] Add tenant testing utilities in src/multi_tenant/testing.rs — multi-tenant testing support
+- [x] Write unit tests for tenant components in `src/multi_tenant/*.test.rs`
+- [x] Create multi-tenant architecture documentation in `docs/multi_tenant_architecture.md`
+- [x] Add tenant configuration examples in `config/examples/multi_tenant.yaml`
 
 ## Relevant Files
 
@@ -62,16 +62,16 @@ Design and implement the foundational multi-tenant architecture that enables ten
 
 ## Acceptance Criteria
 
-- [ ] Tenant data structures support all required entities
-- [ ] Tenant context is correctly propagated through requests
-- [ ] Tenant isolation prevents data leakage between tenants
-- [ ] Per-tenant configuration works correctly
-- [ ] Tenant lifecycle operations work as expected
-- [ ] Tenant metrics are accurate and comprehensive
-- [ ] Data migration between tenants is safe and reliable
-- [ ] Backup and restore operations work per tenant
-- [ ] All unit tests pass
-- [ ] Architecture is well-documented
+- [x] Tenant data structures support all required entities
+- [x] Tenant context is correctly propagated through requests
+- [x] Tenant isolation prevents data leakage between tenants
+- [x] Per-tenant configuration works correctly
+- [x] Tenant lifecycle operations work as expected
+- [x] Tenant metrics are accurate and comprehensive
+- [x] Data migration between tenants is safe and reliable
+- [x] Backup and restore operations work per tenant
+- [x] All unit tests pass
+- [x] Architecture is well-documented
 
 ## Test Plan
 
