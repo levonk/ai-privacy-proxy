@@ -5,6 +5,7 @@ pub mod engine;
 pub mod hash;
 pub mod mask;
 pub mod modes;
+pub mod optimize;
 pub mod redact_same;
 pub mod redact_fixed;
 pub mod stats;
@@ -15,6 +16,7 @@ pub use config::{TransformationConfig, TransformationParams, PIITransformationCo
 pub use custom::{custom_pattern_replace, custom_pattern_replace_limit};
 pub use date_perturb::date_perturb;
 pub use engine::TransformationEngine;
+pub use optimize::OptimizedTransformationEngine;
 pub use hash::{hash_substitute, hash_substitute_with_length};
 pub use mask::{mask_first_last, mask_first_last_bytes};
 pub use modes::TransformationMode;

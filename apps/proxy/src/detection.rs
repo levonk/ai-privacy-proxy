@@ -4,6 +4,7 @@ pub mod entity;
 pub mod filtering;
 pub mod language;
 pub mod offsets;
+pub mod optimize;
 pub mod postprocessing;
 pub mod preprocessing;
 pub mod result;
