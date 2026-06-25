@@ -5,6 +5,7 @@ pub mod core;
 pub mod detection;
 pub mod exception;
 pub mod model;
+pub mod monitoring;
 pub mod proxy;
 pub mod transformation;
 pub mod toon;
