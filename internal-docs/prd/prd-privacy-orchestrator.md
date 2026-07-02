@@ -6,7 +6,7 @@
 - **Context:**
   - This service addresses the need for privacy protection, regulatory compliance, and safe analytics on sensitive data in AI workflows.
   - It integrates into the existing AI Dashboard pipeline: AI Dashboard Proxy 1 → Privacy Orchestrator → Headroom → OmniRoute → AI Dashboard Proxy 2 → Iron-Proxy → NordVPN → Internet
-  - Related to the AI Dashboard analytics pipeline project at `/Users/micro/p/gh/levonk/infrahub/shared/active/03-container/services/ai-dashboard/`
+  - Related to the AI Dashboard analytics pipeline project at `~/p/gh/levonk/infrahub/shared/active/03-container/services/ai-dashboard/`
 
 ## Goals
 - Provide flexible PII transformation to support compliance with different privacy regulations (GDPR, CCPA, HIPAA, etc.)
