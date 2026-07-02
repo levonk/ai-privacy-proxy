@@ -1,3 +1,5 @@
+.devbox/
+
 # Dependencies
 node_modules/
 .pnpm-store/

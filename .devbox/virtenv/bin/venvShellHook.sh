@@ -1,1 +1,0 @@
-/Users/micro/p/gh/levonk/ai-privacy-proxy/.devbox/virtenv/python3/bin/venvShellHook.sh
